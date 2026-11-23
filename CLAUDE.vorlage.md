@@ -19,7 +19,7 @@ Schreibe danach auf Deutsch in einfacher, eindeutiger Fachsprache nach dem Vorbi
 
 ## Projekt
 
-<Ein Absatz: Was ist das Projekt, für wen, welche Regeln und Welt gelten, was ist ausdrücklich nicht Teil des Projekts.>
+<Ein Absatz: Was ist das Projekt, für wen, welche Regeln gelten, was ist ausdrücklich nicht Teil des Projekts.>
 
 ## Tech-Stack und Standardbefehle
 

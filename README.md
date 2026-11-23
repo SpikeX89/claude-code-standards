@@ -1,6 +1,6 @@
 # claude-code-standards
 
-Regeln für die Zusammenarbeit mit Claude Code beim Bau einer App. Sie stammen aus dem Projekt „WoD-Engine“ (Wolfgang) und sind für andere Projekte verallgemeinert.
+Regeln für die Zusammenarbeit mit Claude Code beim Bau einer App. Sie gelten für alle künftigen Projekte.
 
 ## Inhalt
 
@@ -15,18 +15,15 @@ Regeln für die Zusammenarbeit mit Claude Code beim Bau einer App. Sie stammen a
 | `standards/07-dokumentation.md` | Doku-Regeln, was wann nachzuziehen ist, Ordnung |
 | `standards/08-claude-code-einrichtung.md` | `.claude/`: Rechte, Hooks, Agents, Skills, Regeldateien |
 | `CLAUDE.vorlage.md` | Fertige Vorlage für die `CLAUDE.md` eines neuen Projekts |
-| `beispiele/wod-engine/` | Originaldateien: `CLAUDE.md`, `.claude/`, `.githooks/`, Doku-Regeln, Design-System |
 
 ## Benutzung in einem neuen Projekt
 
 1. `CLAUDE.vorlage.md` als `CLAUDE.md` ins Projekt kopieren und die Platzhalter ersetzen.
-2. `beispiele/wod-engine/.claude/` und `.githooks/` kopieren; Namen, Pfade und Node-Version anpassen.
-3. `beispiele/wod-engine/docs/oberflaeche/` und `dokumentationsregeln.md` nach `docs/` kopieren, wenn das Projekt eine Oberfläche hat.
-4. Für jede Sicherheitsregel in `standards/03-sicherheit.md` Code und Test im Projekt benennen.
-5. `git config core.hooksPath .githooks` ausführen.
+2. `.claude/` (Rechte, Hooks, Agents, Skills) nach `standards/08-claude-code-einrichtung.md` anlegen.
+3. Für jede Sicherheitsregel in `standards/03-sicherheit.md` Code und Test im Projekt benennen.
+4. `git config core.hooksPath .githooks` ausführen.
 
 ## Hinweise
 
-- Die Beispiele enthalten projektspezifische Namen (Welt, Spielbegriffe). Sie sind Vorlage, keine Pflicht.
 - Bei Widerspruch gilt die `CLAUDE.md` des jeweiligen Projekts.
 - Keine Secrets in dieses Repository.

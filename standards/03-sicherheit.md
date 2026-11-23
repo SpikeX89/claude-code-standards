@@ -1,6 +1,5 @@
 # 03 Sicherheit (hat Vorrang vor Funktionen)
 
-Verallgemeinert aus dem Sicherheitsmodell der WoD-Engine (Vorlage mit Dateinamen: `beispiele/wod-engine/CLAUDE.md`).
 Jedes Projekt legt für jede Regel Code und Test fest und prüft sie vor dem Commit.
 
 ## Secrets
@@ -10,11 +9,11 @@ Jedes Projekt legt für jede Regel Code und Test fest und prüft sie vor dem Com
 - Befehle, die Secrets zeigen könnten, laufen mit Schwärzung (Hook `redact.mjs`). Lesezugriffe auf Secret-Dateien sind gesperrt (`settings.json` und `guard.mjs`).
 - Nie nach Secrets fragen. Keine Schlüssel, Keystores oder Dienst-Konfigurationen ins Repository.
 
-## Gegenstände und Besitz (Beispiel: Spielgegenstände, gilt für jede Ressource mit Besitzer)
+## Besitz (gilt für jede Ressource mit Besitzer)
 
 - Zugriff nur über **eine** Zugriffsschicht. Jede neue Aktion, die eine Ressource per ID nimmt, prüft Besitz und Rechte dort.
 - Gesperrte oder gebundene Ressourcen (im Handel, in Auktion, gebunden, verflucht) nie verbrauchen, verkaufen oder weitergeben.
-- Heldenseiten und Besitzerseiten antworten für Fremde mit 404.
+- Seiten mit privaten Daten eines Besitzers antworten für Fremde mit 404.
 
 ## Geld und Werte
 
@@ -33,7 +32,7 @@ Jedes Projekt legt für jede Regel Code und Test fest und prüft sie vor dem Com
 - Zwischenspeicher mit Admin-Daten werden beim Speichern zurückgesetzt. Leseabfragen eines Durchgangs werden zwischengespeichert;
   Abfragen mit Nebenwirkung stehen in einer Ausnahmeliste.
 - Seiten laden gezielt, nie „alles“.
-- Neue Startmigrationen laufen nur im Spielprozess, nicht in der Verwaltung, und tragen einen Merker (einmal ausführen).
+- Neue Startmigrationen laufen nur im Anwendungsprozess, nicht in der Verwaltung, und tragen einen Merker (einmal ausführen).
 
 ## Seiten und Anfragen
 

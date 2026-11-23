@@ -1,6 +1,6 @@
 # 07 Dokumentation
 
-Vorlage: `beispiele/wod-engine/docs/dokumentationsregeln.md`. Ziel: eine Wahrheit je Thema, aktuell, am Code überprüfbar.
+Ziel: eine Wahrheit je Thema, aktuell, am Code überprüfbar.
 
 ## Grundsätze
 
@@ -27,7 +27,7 @@ Vorlage: `beispiele/wod-engine/docs/dokumentationsregeln.md`. Ziel: eine Wahrhei
 | Entscheidung des Auftraggebers | Versionshistorie; gilt sie dauerhaft, in `CLAUDE.md` bzw. die passende Regeldatei; offene Frage schließen |
 | Änderung der Claude-Code-Einrichtung | Einrichtungs-Doku und der Test, der sie prüft |
 | Sicherheitsregel | `CLAUDE.md` (maßgeblich) und Sicherheits-Doku (Verweis) |
-| neue Version | Versionsdatei, `package.json`, Änderungsprotokoll (Spielersprache), technischer Eintrag in der Versionshistorie |
+| neue Version | Versionsdatei, `package.json`, Änderungsprotokoll (Nutzersprache), technischer Eintrag in der Versionshistorie |
 | neue Doku-Datei | in `docs/README.md` eintragen |
 | Betrieb (Deploy, Docker, Ports, Variablen, Rollen, Backup) | Betriebsdoku im zweiten Repository nachziehen |
 | neue Quelle (PDF, Tabelle) | nur ins Quellen-Repository, nie ins Projekt |
@@ -46,8 +46,8 @@ Vorlage: `beispiele/wod-engine/docs/dokumentationsregeln.md`. Ziel: eine Wahrhei
 | Arbeit am Projekt | `entwicklung/` |
 | Aussehen und Verhalten der Oberfläche | `oberflaeche/` |
 | Grundlegende Entscheidung | `entscheidungen/` (ADR, durchnummeriert) |
-| Spielsystem | `design/`, `features/` |
-| Inhalte (Welt, Dungeons, Quests) | `inhalte/` |
+| Fachliche Regeln, Features | `design/`, `features/` |
+| Fachliche Inhalte (Texte, Daten, Kataloge) | `inhalte/` |
 | Pläne, offene Punkte | `plaene/` |
 | Prüfberichte | `audits/` |
 | Abgleiche, Ist-Analysen | `auswertungen/` |
@@ -55,6 +55,6 @@ Vorlage: `beispiele/wod-engine/docs/dokumentationsregeln.md`. Ziel: eine Wahrhei
 
 ## Zwei Änderungsprotokolle
 
-- `CHANGELOG.md`: Spielersprache, je Version; Änderungen ohne Versionsnummer stehen unter „Unveröffentlicht“. Admin-Punkte mit „(Admin)“.
+- `CHANGELOG.md`: Nutzersprache, je Version; Änderungen ohne Versionsnummer stehen unter „Unveröffentlicht“. Admin-Punkte mit „(Admin)“.
 - `docs/versionshistorie.md`: technisch, mit Begründung, Dateien, Messungen, Tests. Veraltete Einträge bleiben; bei Widerspruch gilt `CLAUDE.md`.
 - `CLAUDE.md` enthält nur **geltende** Regeln. Regeln für einen Bereich stehen in `.claude/rules/`.

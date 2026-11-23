@@ -26,11 +26,11 @@
 
 - Vier Stellen: `0.<Stand>.<Auftraggeber>.<Push>`. **Die Nummer ändert nur der Auftraggeber** („neue Version“).
 - Alle anderen Änderungen werden sofort gepusht, ohne Nummer, ohne Versionsdatei, ohne Änderung an `package.json`.
-  Ihre Punkte in Spielersprache stehen im Änderungsprotokoll unter `## Unveröffentlicht`.
+  Ihre Punkte in Nutzersprache stehen im Änderungsprotokoll unter `## Unveröffentlicht`.
 - Ein Versionssprung (Skill `neue-version`):
   1. `package.json` und Lockfile anpassen (bei vierstelliger Version von Hand).
   2. Die leere Versionsdatei im Hauptordner mit `git mv` umbenennen.
-  3. `CHANGELOG.md`: `## Unveröffentlicht` wird `## <Version> – <Datum>`; kurze Punkte in Spielersprache, Admin-Punkte mit „(Admin)“.
+  3. `CHANGELOG.md`: `## Unveröffentlicht` wird `## <Version> – <Datum>`; kurze Punkte in Nutzersprache, Admin-Punkte mit „(Admin)“.
   4. Technischen Eintrag unten in `docs/versionshistorie.md` anhängen.
   5. Prüfen, committen, auf Arbeitsbranch und `main` pushen, Betriebsdoku im zweiten Repository neu erzeugen.
 - Neuigkeiten für Nutzer (z. B. `/aktuelles`) nur auf ausdrückliches Wort des Auftraggebers.
@@ -44,7 +44,7 @@
 ## Deploy und Betrieb
 
 - Deployen, Installieren und rekursives Löschen fragen immer nach.
-- Zwei Welten: stabil und Beta. Beta läuft als Rückfall-Version eine Version hinter stabil.
+- Kanäle: stabil und Beta. Beta läuft als Rückfall-Version eine Version hinter stabil.
 - Container laufen gehärtet. Passwörter kommen aus Dateien (`…_FILE`), nie aus Umgebungsvariablen im Klartext.
 - Ändert ein Push etwas Betriebliches (Deploy-Skripte, Docker, Ports, Variablen, Datenbank-Rollen, neue Tabellen, Branches, Backup), wird die
   Betriebsdoku im zweiten Repository im selben Arbeitsgang nachgezogen.

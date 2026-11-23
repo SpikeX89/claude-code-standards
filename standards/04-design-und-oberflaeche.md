@@ -1,7 +1,6 @@
 # 04 Design und Oberfläche
 
-Verallgemeinert aus dem Design-System der WoD-Engine. Die vollständige Vorlage mit Tokens, Knöpfen, Komponenten und Seitenaufbau
-steht in `beispiele/wod-engine/docs/oberflaeche/`. Vor jeder Arbeit an Seiten und Komponenten lesen.
+Jedes Projekt mit Oberfläche legt Tokens, Knöpfe, Komponenten und Seitenaufbau unter `docs/oberflaeche/` fest. Vor jeder Arbeit an Seiten und Komponenten lesen.
 
 ## Aufbau des Design-Systems
 
@@ -36,7 +35,7 @@ steht in `beispiele/wod-engine/docs/oberflaeche/`. Vor jeder Arbeit an Seiten un
 
 ## Seitenaufbau
 
-- Je Seite genau **ein `h1`**; der Seitentitel ist der Text des Menüpunkts, Held bzw. Gruppe stehen als Untertitel.
+- Je Seite genau **ein `h1`**; der Seitentitel ist der Text des Menüpunkts, der bearbeitete Gegenstand steht als Untertitel.
 - Vier Seitenarten mit festem Aufbau: Liste, Karten, Baum, Bogen. Die Teile heißen überall gleich.
 - Listen: Reiter statt eigener Seiten, Filterleiste überall gleich (offen, je Seite gemerkt), Sortieren über die Spaltenköpfe.
 - Der erste Inhaltsblock beginnt in der ersten Bildschirmhöhe. Lange Seiten bekommen Abschnitte zum Aufklappen oder eine Sprungleiste.
@@ -54,17 +53,17 @@ steht in `beispiele/wod-engine/docs/oberflaeche/`. Vor jeder Arbeit an Seiten un
   in `pageStyle` (Ausrichtungs-Test).
 - In Fenstern rechtsbündig, „Abbrechen“ links von der Bestätigung. In Karten stehen Knöpfe unten.
 - Echte `<button>` für Aktionen, `<a class="button">` nur für Navigation. Ein Knopf nur mit Symbol braucht `aria-label`.
-- Fehlen Kristalle oder Premium: ein Link zum Kauf mit Rückweg, nie ein nackter Link.
+- Fehlt eine Voraussetzung (Guthaben, Abo, Recht): ein Link zur Lösung mit Rückweg, nie ein nackter Link.
 
 ## Interaktion
 
 - **Kein Neuladen, kein Springen:** Kaufen, Auswählen und Festlegen laden nie neu. Der Knopf steht danach an derselben Stelle.
-  Normale POST-Formulare ohne `form.submit()`, `location.href =`, `location.reload()`; stattdessen die Helfer `wodSubmit`/`wodNav`.
+  Normale POST-Formulare ohne `form.submit()`, `location.href =`, `location.reload()`; stattdessen die Helfer des Projekts (z. B. `appSubmit`/`appNav`).
   Kein `scrollIntoView` nach dem Speichern; `focus` nur mit `preventScroll`.
 - **Keine Speichern-Knöpfe:** Formulare, die etwas ändern, speichern automatisch (`data-save-auto`): Auswahl sofort, Text 1,2 s nach dem Tippen.
   Ausnahmen mit Knopf, benannt nach der Aktion: Neues anlegen, Passwort, Umbenennen, Kaufen/Verkaufen, Abschicken.
 - **Infofenster** öffnen als Fenster in der Seite mit „↗ Eigenes Fenster“, nie als aufgeklappter Text.
-- **Bestätigungen** nur über `data-confirm` bzw. `wodConfirm`/`wodAlert`, nie `confirm()`/`alert()`. Der Bestätigungsknopf nennt die Aktion.
+- **Bestätigungen** nur über `data-confirm` bzw. `appConfirm`/`appAlert`, nie `confirm()`/`alert()`. Der Bestätigungsknopf nennt die Aktion.
   Bestätigt wird, was Geld ausgibt, löscht, zurücksetzt, verkauft oder für alle gilt. Endgültige Massen-Aktionen verlangen ein eingetipptes Wort.
   Kein Bestätigen für harmlose, umkehrbare Aktionen.
 - Ergebnisse als Meldung neben der Aktion oder als Fenster in der Seite, nicht als eigene Ergebnisseite.
@@ -84,11 +83,11 @@ steht in `beispiele/wod-engine/docs/oberflaeche/`. Vor jeder Arbeit an Seiten un
 ## Zeichen, Bilder, Texte
 
 - Zeichen-Vokabular: ✓ erledigt, ✕ entfernen/Fehler, × schließen, ⚠ und ⚔ ohne Bunt-Variante. Neue Emojis im Code per Scan prüfen.
-- Spielbilder: WebP, höchstens 256 px, Bildadressen tragen eine Version. Fremde Symbole mit Bildnachweis.
+- Bilder: WebP, höchstens 256 px, Bildadressen tragen eine Version. Fremde Symbole mit Bildnachweis.
 - **Keine Entwicklungsnotizen für Nutzer:** „(Vorschlag)“, „TBD“, Versionsnummern, „Spec“, „Tranche“ und Debug-Hinweise stehen im Code-Kommentar
   oder nur hinter einer Admin-Prüfung, nie in sichtbaren Texten (Test).
 - Einfache Ansicht und Expertenansicht: zwei Fassungen eines Textes (`viewText`), Werte nur für Experten über „Mehr Werte ▸“.
-- Glossar einhalten (Test): ein Begriff heißt überall gleich. Spielernamen werden nie übersetzt.
+- Glossar einhalten (Test): ein Begriff heißt überall gleich. Eigennamen von Nutzern werden nie übersetzt.
 - Werbe-Namen nur am Werbeplatz selbst, nie an `html`, `body`, `main` oder Menü.
 
 ## Prüfungen, die diese Regeln absichern

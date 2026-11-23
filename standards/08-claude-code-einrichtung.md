@@ -1,6 +1,6 @@
 # 08 Claude-Code-Einrichtung (`.claude/`)
 
-Lauffähige Vorlage: `beispiele/wod-engine/.claude/` und `beispiele/wod-engine/docs/claude-code.md`. Dateinamen und Muster in `settings.json` zuerst dort nachlesen, dann anpassen.
+Beschreibt die Einrichtung, die jedes Projekt anlegt.
 
 ## Aufbau
 
@@ -58,7 +58,7 @@ bekommen keine Edit-/Write-Werkzeuge. Tabelle und Regeln: siehe 06.
 
 Eine Datei je Bereich mit `paths:` im Kopf; Claude lädt sie, sobald eine passende Datei gelesen oder geändert wird. Wer Dateien nur per
 Skript ändert, liest die Regeldatei vorher selbst. Neue Regeln für nur einen Bereich kommen dorthin, nicht in `CLAUDE.md`.
-Beispiele: `oberflaeche.md`, `neue-inhalte.md`, `deploy-betrieb.md`, `balance.md`, `agenten.md`.
+Typische Dateien: `oberflaeche.md`, `neue-inhalte.md`, `deploy-betrieb.md`, `agenten.md`.
 
 ## Git-Schutz für `main`
 

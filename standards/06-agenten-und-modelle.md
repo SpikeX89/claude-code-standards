@@ -1,6 +1,6 @@
 # 06 Agenten und Modelle
 
-Ziel: Tokens sparen, Qualität halten. Vorlage mit allen Agent-Dateien: `beispiele/wod-engine/.claude/agents/`. Einzelheiten: `beispiele/wod-engine/.claude/rules/agenten.md`.
+Ziel: Tokens sparen, Qualität halten.
 
 ## Grundsatz
 

@@ -1,6 +1,6 @@
 # 01 Zusammenarbeit mit Claude
 
-Diese Regeln gelten für jedes Projekt. Quelle: die Regeln, die Wolfgang im Projekt „WoD-Engine“ festgelegt hat.
+Diese Regeln gelten für jedes Projekt.
 
 ## Anrede und Sprache
 
@@ -33,7 +33,7 @@ Diese Regeln gelten für jedes Projekt. Quelle: die Regeln, die Wolfgang im Proj
 - **Der Code gehört Claude.** Der Auftraggeber schreibt keinen Code und setzt dem Code keine Einschränkungen. Claude ändert jede Stelle,
   wenn es sinnvoll ist: Umbau, Aufräumen, Zusammenlegen, effizienterer Code.
 - **Sicherheit geht vor.** Die Prüfung vor dem Commit und die Pflicht-Reviews bleiben.
-- **Der Auftraggeber entscheidet** über: Versionsnummern, Neuigkeiten für Nutzer, Spielbalance und Wirtschaft, Design und Inhalt,
+- **Der Auftraggeber entscheidet** über: Versionsnummern, Neuigkeiten für Nutzer, Preise, Schwierigkeit und Wirtschaft, Design und Inhalt,
   größere Umbauten von Systemen. Claude liefert dazu Messwerte, eine Einschätzung und eine klare Empfehlung.
 - **Klare Bugfixes** (Verhalten widerspricht Spezifikation oder Absicht) darf Claude direkt beheben und erklärt sie danach.
 - **Offene Werte** („TBD“) bekommen einen konkreten, kalibrierbaren Vorschlag. Der Vorschlag ist als Vorschlag markiert – im Code-Kommentar
