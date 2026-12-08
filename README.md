@@ -1,31 +1,159 @@
 # claude-code-standards
 
-Regeln für die Zusammenarbeit mit Claude Code beim Bau einer App. Sie gelten für alle künftigen Projekte.
+Eine Sammlung von Regeln und Vorlagen, damit Claude Code in jedem neuen Projekt von Anfang an gut, sicher und gleichmäßig arbeitet.
+Du musst nichts über das Projekt wissen, aus dem sie stammen. Diese Datei erklärt alles von null.
 
-## Inhalt
+## 1. Worum geht es?
 
-| Datei | Thema |
+**Claude Code** ist ein KI-Helfer, der in deinem Projekt Dateien liest, Code schreibt, Tests ausführt und Änderungen in Git speichert.
+Ohne klare Regeln arbeitet er bei jedem Projekt anders. Er fragt zu viel oder zu wenig, schreibt langen Text, vergisst Tests oder berührt Dinge,
+die er nicht berühren soll.
+
+Dieses Repository löst das mit drei Bausteinen:
+
+| Baustein | Was es ist | Wo |
+|---|---|---|
+| **Standards** | Neun Regeldateien. Sie sagen, wie Claude schreibt, prüft, sichert, dokumentiert und wie ein Projekt aufgebaut ist. | `standards/` |
+| **CLAUDE.md-Vorlage** | Die Datei, die Claude bei jedem Start liest. Sie fasst die Regeln für dein Projekt kurz zusammen. | `CLAUDE.vorlage.md` |
+| **Projekt-Vorlage** | Ein fertiges Skelett mit allen Ordnern, Doku-Stubs und einem Schutz für `main`. | `projekt-vorlage/` |
+
+Die Regeln sind für **Apps mit TypeScript, Node, PostgreSQL, Docker und Vitest** geschrieben. Bei einem anderen Stack gelten sie sinngemäß.
+
+## 2. Was du brauchst
+
+- Ein **GitHub-Konto** und ein leeres Repository für dein neues Projekt (am besten privat).
+- **Claude Code** (Terminal, Desktop-App, Browser unter claude.ai/code oder IDE-Erweiterung) und ein Claude-Konto.
+- **Git** auf deinem Rechner, wenn du nicht im Browser arbeitest.
+- Für den Standard-Stack: **Node.js** (Version aus `.nvmrc`) und **npm**.
+
+Programmieren musst du nicht können. Du beschreibst, was du willst. Claude schreibt den Code, du entscheidest und prüfst das Ergebnis.
+
+## 3. Schnellstart: ein neues Projekt aufsetzen
+
+1. **Repository holen.** Klone dieses Repository neben dein neues Projekt:
+   ```bash
+   git clone https://github.com/<dein-konto>/claude-code-standards.git
+   ```
+2. **Neues Projekt anlegen** und das Skelett hineinkopieren. Der Punkt nach `projekt-vorlage/` ist wichtig: Er nimmt versteckte Dateien mit.
+   ```bash
+   mkdir mein-projekt && cd mein-projekt
+   git init
+   cp -r ../claude-code-standards/projekt-vorlage/. .
+   cp ../claude-code-standards/CLAUDE.vorlage.md CLAUDE.md
+   ```
+3. **Push-Schutz einschalten.** Er verhindert, dass `main` überschrieben oder gelöscht wird:
+   ```bash
+   git config core.hooksPath .githooks
+   ```
+4. **`CLAUDE.md` anpassen.** Öffne die Datei und ersetze jeden Platzhalter in `<…>`: Projektname, dein Name, Sprache, Versionsschema, Teststand.
+   Streiche, was nicht passt. Sie ist die wichtigste Datei: Claude liest sie bei jedem Start.
+5. **`README.md` und `CHANGELOG.md` des Projekts** ausfüllen. Am Anfang genügt je ein Satz.
+6. **Claude-Einrichtung anlegen.** Lege in `.claude/` die Rechte (`settings.json`), die Hooks, die Agents und die Skills an. Was in welche Datei gehört,
+   steht in `standards/08-claude-code-einrichtung.md`. Der einfachste Weg: Bitte Claude darum:
+   > „Richte `.claude/` nach `standards/08-claude-code-einrichtung.md` ein.“
+7. **Ersten Commit und Push** machen:
+   ```bash
+   git add -A
+   git commit -m "Projekt aufgesetzt nach claude-code-standards"
+   git remote add origin https://github.com/<dein-konto>/mein-projekt.git
+   git push -u origin main
+   ```
+8. **Claude starten** (im Projektordner `claude`) und sagen, was gebaut werden soll. Claude liest `CLAUDE.md` von selbst.
+
+Fertig. Alles Weitere entsteht im Gespräch mit Claude.
+
+**Hinweis zum Namen:** In `standards/01-zusammenarbeit.md` steht „Wolfgang“ als Beispiel für den Namen des Auftraggebers. Ersetze ihn durch deinen Namen.
+
+## 4. Was im Skelett steckt (`projekt-vorlage/`)
+
+Jeder Ordner enthält eine kurze `README.md`, die seinen Zweck erklärt. Die Übersicht:
+
+| Ordner oder Datei | Zweck |
 |---|---|
-| `standards/01-zusammenarbeit.md` | Anrede, Sprachstil (ASD-STE100), Effizienz, wer entscheidet, Privates |
-| `standards/02-arbeitsablauf.md` | Prüfen vor dem Commit, Git, Versionen, Abhängigkeiten, Deploy |
-| `standards/03-sicherheit.md` | Secrets, Besitz, Geld, Nebenläufigkeit, Anfragen, Anmeldung, Container |
-| `standards/04-design-und-oberflaeche.md` | Tokens, Handy, Seitenaufbau, Knöpfe, Interaktion, Barrierefreiheit |
-| `standards/05-code-architektur-tests.md` | Befehle, Architektur, Migrationen, Tests, Übersetzung, Inhalte |
-| `standards/06-agenten-und-modelle.md` | Agent-Tabelle, Modelle, Gegenprüfen, Stop-Hook |
-| `standards/07-dokumentation.md` | Doku-Regeln, was wann nachzuziehen ist, Ordnung |
-| `standards/08-claude-code-einrichtung.md` | `.claude/`: Rechte, Hooks, Agents, Skills, Regeldateien |
-| `standards/09-ordnerstruktur.md` | Ordnerstruktur eines neuen Projekts: Baum, Regeln, Doku-Ordner |
-| `CLAUDE.vorlage.md` | Fertige Vorlage für die `CLAUDE.md` eines neuen Projekts |
-| `projekt-vorlage/` | Fertiges Skelett: Ordner, Doku-Stubs, `.githooks/pre-push`, Grunddateien |
+| `.claude/` | Einrichtung für Claude Code: Rechte, Hooks, Agents, Skills, Regeldateien |
+| `.githooks/pre-push` | Fertiger Schutz: kein Force-Push und kein Löschen von `main` |
+| `.github/workflows/` | Prüfläufe (CI) |
+| `src/` | Der Code, aufgeteilt in `engine`, `data`, `db`, `pages`, `browser`, `i18n`, `http`, `export`, `models` |
+| `tests/` | Alle Tests; `tests/db/` für Tests mit Datenbank |
+| `docs/` | Die Dokumentation in festen Ordnern |
+| `scripts/`, `deploy/`, `assets/` | Hilfsskripte, Auslieferung, feste Dateien |
+| `README.md`, `CHANGELOG.md`, `.gitignore`, `.editorconfig`, `.nvmrc`, `.dockerignore` | Grunddateien |
 
-## Benutzung in einem neuen Projekt
+Die meisten Ordner enthalten zu Beginn nur ihre `README.md`. Lege echte Dateien daneben. Die `README.md` bleibt als Wegweiser stehen, oder du ersetzt sie
+durch bessere Doku. Die ganze Struktur mit Regeln steht in `standards/09-ordnerstruktur.md`.
 
-1. `projekt-vorlage/` ins Projekt kopieren (`cp -r projekt-vorlage/. <projekt>/`), danach `CLAUDE.vorlage.md` als `CLAUDE.md` kopieren und die Platzhalter ersetzen. Aufbau: `standards/09-ordnerstruktur.md`.
-2. `.claude/` (Rechte, Hooks, Agents, Skills) nach `standards/08-claude-code-einrichtung.md` anlegen.
-3. Für jede Sicherheitsregel in `standards/03-sicherheit.md` Code und Test im Projekt benennen.
-4. `git config core.hooksPath .githooks` ausführen.
+## 5. Die Standards im Überblick
 
-## Hinweise
+| Datei | Thema in einem Satz |
+|---|---|
+| `standards/01-zusammenarbeit.md` | Wie Claude mit dir spricht: Anrede, kurze Sätze, erst das Ergebnis, wer was entscheidet |
+| `standards/02-arbeitsablauf.md` | Prüfen vor jedem Commit, Git, Versionsnummern, Abhängigkeiten, Deploy |
+| `standards/03-sicherheit.md` | Secrets, Zugriff, Geld, Anfragen, Anmeldung, Container |
+| `standards/04-design-und-oberflaeche.md` | Farben und Schrift als Tokens, Handy zuerst, Knöpfe, Barrierefreiheit |
+| `standards/05-code-architektur-tests.md` | Befehle, Aufbau des Codes, Datenbank-Änderungen, Tests, Übersetzung |
+| `standards/06-agenten-und-modelle.md` | Welcher Hilfs-Agent und welches Modell welche Aufgabe übernimmt |
+| `standards/07-dokumentation.md` | Doku immer im selben Arbeitsgang nachziehen; wo was steht |
+| `standards/08-claude-code-einrichtung.md` | Der Inhalt von `.claude/`: Rechte, Hooks, Agents, Skills |
+| `standards/09-ordnerstruktur.md` | Der Ordnerbaum eines neuen Projekts und seine Regeln |
 
-- Bei Widerspruch gilt die `CLAUDE.md` des jeweiligen Projekts.
-- Keine Secrets in dieses Repository.
+Lies zuerst 01, 02 und 03. Die anderen schlägst du nach, wenn das Thema auftaucht.
+
+## 6. Die wichtigsten Regeln in einfachen Worten
+
+- **Claude spricht dich mit Namen an** und antwortet kurz: erst das Ergebnis, dann nur das Nötige.
+- **Nichts wird committet, solange die Prüfung rot ist.** Typecheck, Linter und Tests laufen vor jedem Commit.
+- **Du entscheidest** über Versionsnummern, Aussehen, Spielregeln und große Umbauten. Claude schlägt vor und begründet mit Zahlen.
+- **`main` ist heilig.** Es wird nie überschrieben oder gelöscht. Fehler werden mit einem neuen Commit behoben.
+- **Keine Geheimnisse im Repository.** Passwörter, Schlüssel und Tokens stehen in Dateien außerhalb. Claude fragt nie danach.
+- **Doku und Code gehören zusammen.** Jede Änderung zieht die Doku im selben Schritt nach.
+- **Pflichtprüfer schauen auf riskante Änderungen,** bevor sie gepusht werden: Sicherheit, Geld, Anmeldung, Datenbank.
+
+## 7. Wörterbuch
+
+| Begriff | Bedeutung |
+|---|---|
+| **Repository (Repo)** | Ein Ordner mit Code und seiner ganzen Änderungs-Geschichte, gespeichert in Git und meist bei GitHub |
+| **Commit** | Ein gespeicherter Stand mit kurzer Beschreibung |
+| **Push** | Commits zu GitHub hochladen |
+| **Branch** | Eine eigene Linie von Commits. `main` ist die Hauptlinie. |
+| **Hook** | Ein kleines Skript, das automatisch vor oder nach einer Aktion läuft (zum Beispiel: Secrets sperren) |
+| **Agent / Subagent** | Ein Hilfs-Claude für eine eng begrenzte Aufgabe (lesen, prüfen, übersetzen) |
+| **Skill** | Eine feste Arbeitsanweisung, die Claude auf Zuruf ausführt (zum Beispiel `verify`) |
+| **ADR** | Eine kurze Datei über eine wichtige Entscheidung: Kontext, Entscheidung, Folgen |
+| **Token (Design)** | Ein benannter Wert für Farbe, Schrift oder Abstand, der an einer Stelle steht und überall gilt |
+| **CI** | Automatische Prüfung bei GitHub nach jedem Push |
+
+## 8. Häufige Fragen
+
+**Muss ich alles übernehmen?** Nein. Streiche in `CLAUDE.md`, was nicht passt, und lösche Ordner, die du nie brauchst. Behalte die Sicherheits- und
+Prüfregeln.
+
+**Was, wenn Regel und Projekt sich widersprechen?** Dann gilt die `CLAUDE.md` des Projekts. Diese Standards sind nur der Start.
+
+**Wo ändere ich die Standards?** In diesem Repository. Danach kopierst du die neue Fassung in laufende Projekte, oder du lässt Claude die Unterschiede
+einarbeiten.
+
+**Funktioniert das mit Python oder anderen Sprachen?** Die Struktur und die Arbeitsregeln ja. Befehle (Typecheck, Linter, Tests) tauschst du in
+`CLAUDE.md` und in `standards/05-code-architektur-tests.md` aus.
+
+**Claude fragt mich dauernd?** Dann fehlt eine Freigabe. Trage sie in `CLAUDE.md` ein (zum Beispiel „committen und pushen ohne Rückfrage, wenn die
+Prüfung grün ist“) oder erlaube den Befehl in `.claude/settings.json`.
+
+**Claude kommt nicht an GitHub?** In Cloud-Sitzungen gibt das Repository-Menü dem Projekt Zugriff. Im Terminal brauchst du eine Anmeldung bei GitHub
+(`gh auth login` oder ein SSH-Schlüssel). Gib niemals Passwörter oder Tokens in den Chat.
+
+## 9. Teilen und mitmachen
+
+- Das Repository enthält **keine Geheimnisse** und nichts Projektspezifisches. Du kannst es mit Freunden teilen: bei GitHub unter Settings, Collaborators,
+  oder als Vorlage-Repository (Settings, „Template repository“).
+- Verbesserungen: Branch anlegen, Datei ändern, kurze Commit-Nachricht schreiben. Halte die Regeln kurz, eindeutig und prüfbar.
+- Widersprechen sich zwei Stellen, streiche eine. Eine Regel soll nur an einem Ort stehen.
+
+## 10. Reihenfolge zum Einlesen
+
+1. Diese README.
+2. `standards/01-zusammenarbeit.md`
+3. `standards/02-arbeitsablauf.md`
+4. `standards/03-sicherheit.md`
+5. `standards/09-ordnerstruktur.md` und `projekt-vorlage/`
+6. Der Rest nach Bedarf.

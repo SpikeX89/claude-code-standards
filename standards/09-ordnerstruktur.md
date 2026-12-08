@@ -11,7 +11,7 @@ cp claude-code-standards/CLAUDE.vorlage.md <neues-projekt>/CLAUDE.md
 cd <neues-projekt> && git init && git config core.hooksPath .githooks
 ```
 
-`projekt-vorlage/.githooks/pre-push` ist der fertige Push-Schutz für `main`. `.gitkeep` hält leere Ordner im Repository; löschen, sobald eine Datei im Ordner liegt.
+`projekt-vorlage/.githooks/pre-push` ist der fertige Push-Schutz für `main`. Jeder Ordner enthält eine kurze `README.md` mit seinem Zweck; sie hält leere Ordner im Repository und bleibt als Wegweiser stehen.
 
 ## Baum
 
