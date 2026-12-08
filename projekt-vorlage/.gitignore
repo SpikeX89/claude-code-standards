@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+# Persönliche Claude-Code-Einstellungen: gemeinsame stehen in .claude/settings.json
+.claude/settings.local.json
+CLAUDE.local.md
