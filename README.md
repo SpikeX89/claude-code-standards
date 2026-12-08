@@ -14,11 +14,13 @@ Regeln f체r die Zusammenarbeit mit Claude Code beim Bau einer App. Sie gelten f�
 | `standards/06-agenten-und-modelle.md` | Agent-Tabelle, Modelle, Gegenpr체fen, Stop-Hook |
 | `standards/07-dokumentation.md` | Doku-Regeln, was wann nachzuziehen ist, Ordnung |
 | `standards/08-claude-code-einrichtung.md` | `.claude/`: Rechte, Hooks, Agents, Skills, Regeldateien |
+| `standards/09-ordnerstruktur.md` | Ordnerstruktur eines neuen Projekts: Baum, Regeln, Doku-Ordner |
 | `CLAUDE.vorlage.md` | Fertige Vorlage f체r die `CLAUDE.md` eines neuen Projekts |
+| `projekt-vorlage/` | Fertiges Skelett: Ordner, Doku-Stubs, `.githooks/pre-push`, Grunddateien |
 
 ## Benutzung in einem neuen Projekt
 
-1. `CLAUDE.vorlage.md` als `CLAUDE.md` ins Projekt kopieren und die Platzhalter ersetzen.
+1. `projekt-vorlage/` ins Projekt kopieren (`cp -r projekt-vorlage/. <projekt>/`), danach `CLAUDE.vorlage.md` als `CLAUDE.md` kopieren und die Platzhalter ersetzen. Aufbau: `standards/09-ordnerstruktur.md`.
 2. `.claude/` (Rechte, Hooks, Agents, Skills) nach `standards/08-claude-code-einrichtung.md` anlegen.
 3. F체r jede Sicherheitsregel in `standards/03-sicherheit.md` Code und Test im Projekt benennen.
 4. `git config core.hooksPath .githooks` ausf체hren.
