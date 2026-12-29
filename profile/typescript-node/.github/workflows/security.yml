@@ -1,0 +1,87 @@
+# Sicherheits-Scans bei jedem Push, jedem Pull Request und jeden Montag. Nichts wird veröffentlicht.
+# Werkzeuge laufen als Container-Images, fest per Digest.
+# Actions-Minuten sparen: Repository-Variable CI_AKTIV auf „aus“ setzen. Dann laufen die Jobs nur noch von Hand (Reiter „Actions“).
+name: Sicherheit
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GITLEAKS_IMAGE: zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f # v8.30.1
+  OSV_IMAGE: ghcr.io/google/osv-scanner@sha256:4f3b7e2c64b9d38a5febc5a7e4a3dfef1d1362f726dea7a2ef4762b46469fcd0 # v2.7.0
+  TRIVY_IMAGE: aquasec/trivy@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa # 0.75.0
+
+jobs:
+  secrets:
+    name: Secret-Scan (ganze Git-Geschichte)
+    if: ${{ vars.CI_AKTIV != 'aus' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: gitleaks (Funde nur geschwärzt)
+        run: |
+          docker run --rm --network none -v "$PWD:/repo:ro" -w /repo "$GITLEAKS_IMAGE" \
+            git --config /repo/.gitleaks.toml --redact=100 --no-banner --exit-code 1 /repo
+
+  dependencies:
+    name: Schwachstellen der Pakete (OSV)
+    if: ${{ vars.CI_AKTIV != 'aus' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Befristete Ausnahmen (id, ignoreUntil, reason) gehören in eine osv-scanner.toml neben dem Lockfile.
+      - name: osv-scanner
+        run: |
+          docker run --rm -v "$PWD:/src:ro" "$OSV_IMAGE" \
+            scan source --lockfile /src/package-lock.json
+
+  image:
+    name: Image-Scan und SBOM
+    if: ${{ vars.CI_AKTIV != 'aus' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Image bauen (wird nicht hochgeladen)
+        run: docker build --pull --tag app:scan .
+
+      - name: SBOM (CycloneDX) aus dem Image
+        run: |
+          mkdir -p sbom
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro -v "$PWD/sbom:/out" "$TRIVY_IMAGE" \
+            image --quiet --format cyclonedx --output /out/app.cdx.json app:scan
+
+      - name: Schwachstellen im Image (HIGH und CRITICAL mit Fix brechen ab)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock:ro "$TRIVY_IMAGE" \
+            image --quiet --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 app:scan
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sbom-${{ github.sha }}
+          path: sbom/
+          retention-days: 90

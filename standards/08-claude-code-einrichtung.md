@@ -1,26 +1,30 @@
 # 08 Claude-Code-Einrichtung (`.claude/`)
 
-Beschreibt die Einrichtung, die jedes Projekt anlegt.
+Beschreibt die Einrichtung, die jedes Projekt bekommt. Die fertigen Dateien liegen in `projekt-vorlage/.claude/`. Projektwerte stehen nur in
+`.claude/hooks/config.json`; die Felder erklärt `.claude/README.md`.
 
 ## Aufbau
 
 ```
 .claude/
   settings.json     Rechte (allow / ask / deny) und Hooks
-  hooks/            guard.mjs, redact.mjs, lint-after-edit.mjs, stop-check.mjs, session-start.sh
-  agents/           ein Agent je Datei (Name, Beschreibung, Werkzeuge, Modell)
-  skills/           verify, neue-version, abhaengigkeit-aktualisieren, handoff, modern-web-standards
+  hooks/            guard.mjs, redact.mjs, lint-after-edit.mjs, stop-check.mjs, session-start.sh;
+                    config.json (Projektwerte), konfiguration.mjs (liest sie)
+  agents/           security-reviewer, architektur-pruefer; weitere nach Bedarf
+  skills/           verify, neue-version, abhaengigkeit-aktualisieren, handoff
   rules/            Regeln für einen Bereich, laden sich beim Lesen passender Dateien (`paths:`)
+  tests/            einrichtung.test.mjs
 .githooks/pre-push  sperrt Force-Push und Löschen von main
 ```
 
-Ein Test (`tests/claudeSetup.test.ts`) prüft die Einrichtung: Hooks, Rechte, Schreibbereiche der Agents.
+Der Test `node --test .claude/tests/einrichtung.test.mjs` prüft die Einrichtung: Hooks, Rechte, Schreibbereiche der Agents, Push-Schutz.
+Hooks und Test brauchen Node ab Version 22, auch in Projekten mit anderer Sprache.
 
 ## Rechte in `settings.json`
 
 - **allow** (ohne Rückfrage): Typecheck, Linter, Tests, `npm ci`, `npm audit`, `npm ls/view/outdated`, `bash -n`, Versionsabfragen, `git add/commit/push/merge/fetch/pull`, GitHub-Werkzeuge.
 - **ask** (fragt immer): `git rebase`, `reset --hard`, `clean`, `filter-branch`, `branch -D`, `stash drop`, rekursives Löschen, `docker`, `ssh/scp/rsync`,
-  Deploy-Skripte, `npm install/uninstall/update/publish`, `psql`, `dropdb`, `pg_restore`, Admin-Terminal-Befehle.
+  Deploy-Skripte, `npm install/uninstall/update/publish`, `psql`, `dropdb`, `pg_restore`. Weitere Befehle: `askCommands` in `config.json`.
 - **deny** (nie lesen): `.env*`, `secrets/**`, Schlüssel- und Zertifikatsdateien (`*.pem`, `*.key`, `*.p12`, `*.jks`, `*.keystore`, `id_*`),
   `google-services.json`, `.npmrc`, `.netrc`, `.git-credentials`, `.pgpass`, Dateien mit „password/passwort/secret/token“ im Namen,
   `~/.ssh`, `~/.aws`, `~/.config/gh`, `~/.docker/config.json`, `~/.kube`, `~/.claude/.credentials.json`.
@@ -30,35 +34,33 @@ Ein Test (`tests/claudeSetup.test.ts`) prüft die Einrichtung: Hooks, Rechte, Sc
 
 | Hook | Ereignis | Aufgabe |
 |---|---|---|
-| `guard.mjs` | vor Bash, Edit, Write | Sperrt Zugriffe auf Secrets, fragt bei zerstörenden oder ausliefernden Befehlen. Zerlegt Befehle (Ketten, Pipes, `$(…)`, `bash -c`) und erkennt Umwege wie `git -C ../x push` oder `sudo rm -r`. Erzwingt Schreibbereiche der Agents. Stürzt er ab, blockiert der Aufruf (`onFailure: "block"`). |
+| `guard.mjs` | vor Bash, Edit, Write | Sperrt Zugriffe auf Secrets, fragt bei zerstörenden oder ausliefernden Befehlen. Zerlegt Befehle (Ketten, Pipes, `$(…)`, `bash -c`) und erkennt Umwege wie `git -C ../x push` oder `sudo rm -r`. Erzwingt Schreibbereiche der Agents. Stürzt er ab, blockiert der Aufruf (`onFailure: "block"`). Ist `config.json` kaputt, fragt er immer nach. Ein Skript, das selbst eine Secret-Datei öffnet, erkennt er nicht: dafür Sandbox oder Container nutzen. |
 | `redact.mjs` | nach Bash | Schwärzt private Schlüssel, Token-Formate, Zugangsdaten in URLs, Authorization-Köpfe und `PASSWORD=…` in der Ausgabe. |
-| `lint-after-edit.mjs` | nach Edit, Write | Linter für die geänderte Datei im Hintergrund (`asyncRewake`); Fehler wecken Claude. Shell-Dateien: Zeilenenden und `bash -n`. Kein Formatter, wenn Tests Textstücke suchen. |
-| `stop-check.mjs` | Zugende | Meldet Quelltext ohne Test und fehlende Übersetzungen, höchstens einmal je Zug. |
-| `session-start.sh` | Sitzungsstart | Nur Cloud: feste Node-Version mit geprüfter SHA-256 und `npm ci`, wenn `node_modules` fehlt oder die Lockdatei sich änderte. Schlägt etwas fehl, läuft die Sitzung weiter. |
+| `lint-after-edit.mjs` | nach Edit, Write | Linter für die geänderte Datei im Hintergrund (`asyncRewake`); Fehler wecken Claude. Shell-Dateien: Zeilenenden und `bash -n`. Ohne installiertes ESLint still. |
+| `stop-check.mjs` | Zugende | Meldet Quelltext ohne Test, höchstens einmal je Zug. Fehlende Übersetzungen nur, wenn `translationCheck` gesetzt ist. |
+| `session-start.sh` | Sitzungsstart | Nur Cloud: Push-Schutz. Mit `package.json` auch feste Node-Version mit geprüfter SHA-256 und `npm ci`, wenn `node_modules` fehlt oder die Lockdatei sich änderte. Schlägt etwas fehl, läuft die Sitzung weiter. |
 
 Regeln für Hooks: nur Node-Bordmittel, lauffähig in der ältesten genutzten Node-Version, keine Netzzugriffe außer dem festen Download, nie Secrets lesen.
 
 ## Agents (Dateien in `.claude/agents/`)
 
-`manager`, `leser`, `handwerker`, `uebersetzer`, `messer`, `doku-pfleger`, `inhalt-schreiber`, `test-writer`, `security-reviewer`,
-`architektur-pruefer`. Kopfzeilen: `name`, `description` (wann einsetzen), `tools` (so wenig wie möglich), `model`. Nur lesende Agents
+Fertig in der Vorlage: `security-reviewer` und `architektur-pruefer`. Weitere sind Vorschläge in `agenten-vorschlaege/`. Kopfzeilen: `name`, `description` (wann einsetzen), `tools` (so wenig wie möglich), `model`. Nur lesende Agents
 bekommen keine Edit-/Write-Werkzeuge. Tabelle und Regeln: siehe 06.
 
 ## Skills (`.claude/skills/<name>/SKILL.md`)
 
 | Skill | Aufgabe |
 |---|---|
-| `verify` | Node-Version prüfen, Typecheck, Linter, Tests; Ergebnis eine Zeile je Schritt; Zahlen der Tests in der Doku nachziehen. |
+| `verify` | Befehle aus `CLAUDE.md` ausführen (Typecheck, Linter, Tests), bei Änderungen an `.claude/` auch deren Test; Ergebnis eine Zeile je Schritt; Zahlen der Tests in der Doku nachziehen. |
 | `neue-version` | Versionssprung Schritt für Schritt (Nummer, Versionsdatei, Änderungsprotokoll, Historie, Doku, Prüfung, Push, Betriebsdoku). Nur auf Wort des Auftraggebers. |
 | `abhaengigkeit-aktualisieren` | Paket, Node, Image oder Action sicher aktualisieren: Release mindestens 14 Tage alt, Quellen geprüft, Lockfile reproduzierbar. |
 | `handoff` | Übergabe `handoff.md` für die nächste Sitzung; immer neu schreiben, nie anhängen. |
-| `modern-web-standards` | Nur prüfen: Sicherheitsköpfe, Barrierefreiheit, Handy, Bewegung, Formulare, Bilder, Zwischenspeicher. Ändert nichts. |
 
 ## Regeldateien (`.claude/rules/`)
 
 Eine Datei je Bereich mit `paths:` im Kopf; Claude lädt sie, sobald eine passende Datei gelesen oder geändert wird. Wer Dateien nur per
 Skript ändert, liest die Regeldatei vorher selbst. Neue Regeln für nur einen Bereich kommen dorthin, nicht in `CLAUDE.md`.
-Typische Dateien: `oberflaeche.md`, `neue-inhalte.md`, `deploy-betrieb.md`, `agenten.md`.
+Eine Regeldatei ohne `paths:` lädt Claude in jeder Sitzung. Typische Dateien: `oberflaeche.md`, `neue-inhalte.md`, `deploy-betrieb.md`, `agenten.md`.
 
 ## Git-Schutz für `main`
 

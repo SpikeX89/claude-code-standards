@@ -3,7 +3,7 @@
 # Dieser Hook prüft vor jedem Push die echten Commits: main darf nur vorwärts wachsen (Fast-Forward), nie überschrieben oder gelöscht
 # werden. Andere Branches bleiben frei. Fehler auf main mit einem neuen Commit beheben.
 # Eingeschaltet über `git config core.hooksPath .githooks` – in Cloud-Sitzungen von Claude Code macht das .claude/hooks/session-start.sh,
-# auf einem eigenen Rechner einmal von Hand. Test: tests/claudeSetup.test.ts.
+# auf einem eigenen Rechner einmal von Hand. Test: .claude/tests/einrichtung.test.mjs.
 set -u
 
 while read -r local_ref local_sha remote_ref remote_sha; do

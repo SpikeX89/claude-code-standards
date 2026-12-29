@@ -1,0 +1,8 @@
+# Secret-Scan: Standardregeln von gitleaks. Ausnahmen nur für nachweislich harmlose Werte, je mit Grund, zum Beispiel:
+# [[allowlists]]
+# description = "Erfundene Schlüssel in Tests"
+# paths = ['''^tests/beispiel\.test\.ts$''']
+title = "Secret-Scan"
+
+[extend]
+useDefault = true

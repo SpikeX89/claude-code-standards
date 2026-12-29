@@ -1,0 +1,24 @@
+{
+  "node": {
+    "version": "26.13.0",
+    "sha256": {
+      "x64": "d28a96af6c38596f6d9d97c0ee531c13d238d757742387d1928de822d959e997",
+      "arm64": "406fe3fbde1c054adff8b297c16fdb5af6659db327c1ac8acd46b56ef1af9a92"
+    }
+  },
+  "guard": {
+    "secretPaths": [],
+    "deployScripts": ["(^|/)deploy/[^/]+\\.sh$"],
+    "askCommands": [],
+    "agentWriteScopes": {
+      "test-writer": { "dirs": ["tests"], "hint": "Fehler im Code meldet er, statt sie zu beheben." }
+    }
+  },
+  "lint": { "files": "^(src|tests)/.+\\.(ts|tsx|js|mjs)$" },
+  "stop": {
+    "sourceDirs": ["src/"],
+    "ignoreDirs": ["src/i18n/"],
+    "testDirs": ["tests/"],
+    "translationCheck": null
+  }
+}

@@ -9,13 +9,14 @@ Du musst nichts über das Projekt wissen, aus dem sie stammen. Diese Datei erkl�
 Ohne klare Regeln arbeitet er bei jedem Projekt anders. Er fragt zu viel oder zu wenig, schreibt langen Text, vergisst Tests oder berührt Dinge,
 die er nicht berühren soll.
 
-Dieses Repository löst das mit drei Bausteinen:
+Dieses Repository löst das mit vier Bausteinen:
 
 | Baustein | Was es ist | Wo |
 |---|---|---|
 | **Standards** | Neun Regeldateien. Sie sagen, wie Claude schreibt, prüft, sichert, dokumentiert und wie ein Projekt aufgebaut ist. | `standards/` |
 | **CLAUDE.md-Vorlage** | Die Datei, die Claude bei jedem Start liest. Sie fasst die Regeln für dein Projekt kurz zusammen. | `CLAUDE.vorlage.md` |
-| **Projekt-Vorlage** | Ein fertiges Skelett mit allen Ordnern, Doku-Stubs und einem Schutz für `main`. | `projekt-vorlage/` |
+| **Projekt-Vorlage** | Ein fertiges Skelett mit allen Ordnern, Doku-Stubs, der Claude-Einrichtung (`.claude/`) und einem Schutz für `main`. | `projekt-vorlage/` |
+| **Profile** | Zusätzliche Dateien für einen Stack. Zurzeit: `typescript-node` mit Paketen, Linter, Tests, Docker und CI. | `profile/` |
 
 Die Regeln sind für **Apps mit TypeScript, Node, PostgreSQL, Docker und Vitest** geschrieben. Bei einem anderen Stack gelten sie sinngemäß.
 
@@ -24,7 +25,7 @@ Die Regeln sind für **Apps mit TypeScript, Node, PostgreSQL, Docker und Vitest*
 - Ein **GitHub-Konto** und ein leeres Repository für dein neues Projekt (am besten privat).
 - **Claude Code** (Terminal, Desktop-App, Browser unter claude.ai/code oder IDE-Erweiterung) und ein Claude-Konto.
 - **Git** auf deinem Rechner, wenn du nicht im Browser arbeitest.
-- Für den Standard-Stack: **Node.js** (Version aus `.nvmrc`) und **npm**.
+- **Node.js** ab Version 22, weil die Hooks es brauchen. Für das Profil `typescript-node`: Version aus `.nvmrc` und **npm**.
 
 Programmieren musst du nicht können. Du beschreibst, was du willst. Claude schreibt den Code, du entscheidest und prüfst das Ergebnis.
 
@@ -40,6 +41,8 @@ Programmieren musst du nicht können. Du beschreibst, was du willst. Claude schr
    git init
    cp -r ../claude-code-standards/projekt-vorlage/. .
    cp ../claude-code-standards/CLAUDE.vorlage.md CLAUDE.md
+   # nur bei TypeScript und Node:
+   cp -r ../claude-code-standards/profile/typescript-node/. .
    ```
 3. **Push-Schutz einschalten.** Er verhindert, dass `main` überschrieben oder gelöscht wird:
    ```bash
@@ -48,9 +51,15 @@ Programmieren musst du nicht können. Du beschreibst, was du willst. Claude schr
 4. **`CLAUDE.md` anpassen.** Öffne die Datei und ersetze jeden Platzhalter in `<…>`: Projektname, dein Name, Sprache, Versionsschema, Teststand.
    Streiche, was nicht passt. Sie ist die wichtigste Datei: Claude liest sie bei jedem Start.
 5. **`README.md` und `CHANGELOG.md` des Projekts** ausfüllen. Am Anfang genügt je ein Satz.
-6. **Claude-Einrichtung anlegen.** Lege in `.claude/` die Rechte (`settings.json`), die Hooks, die Agents und die Skills an. Was in welche Datei gehört,
-   steht in `standards/08-claude-code-einrichtung.md`. Der einfachste Weg: Bitte Claude darum:
-   > „Richte `.claude/` nach `standards/08-claude-code-einrichtung.md` ein.“
+6. **Claude-Einrichtung anpassen und prüfen.** Die Einrichtung in `.claude/` ist fertig. Passe nur `.claude/hooks/config.json` an, zum Beispiel deine
+   Deploy-Skripte. Die Felder erklärt `.claude/README.md`. Danach prüfen:
+   ```bash
+   node --test .claude/tests/einrichtung.test.mjs
+   ```
+   Mit dem Profil `typescript-node` prüfst du auch das Projekt. Ändere vorher den Namen in `package.json`:
+   ```bash
+   npm install && npx tsc --noEmit && npm run lint && npx vitest run
+   ```
 7. **Ersten Commit und Push** machen:
    ```bash
    git add -A
@@ -70,7 +79,7 @@ Jeder Ordner enthält eine kurze `README.md`, die seinen Zweck erklärt. Die Üb
 
 | Ordner oder Datei | Zweck |
 |---|---|
-| `.claude/` | Einrichtung für Claude Code: Rechte, Hooks, Agents, Skills, Regeldateien |
+| `.claude/` | Fertige Einrichtung für Claude Code: Rechte, Hooks, zwei Prüf-Agents, vier Skills, Test |
 | `.githooks/pre-push` | Fertiger Schutz: kein Force-Push und kein Löschen von `main` |
 | `.github/workflows/` | Prüfläufe (CI) |
 | `src/` | Der Code, aufgeteilt in `engine`, `data`, `db`, `pages`, `browser`, `i18n`, `http`, `export`, `models` |

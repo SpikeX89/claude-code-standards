@@ -1,6 +1,8 @@
 # Agent-Vorschläge
 
-Dieser Ordner beschreibt die Agents, die im Projekt WoD-Engine gebaut wurden. Jede Datei nennt Aufgabe, Modell, Werkzeuge und Grenzen. Nimm sie als Vorlage für eigene Projekte.
+Dieser Ordner beschreibt Agents aus einem früheren Projekt. Jede Datei nennt Aufgabe, Modell, Werkzeuge und Grenzen.
+
+`security-reviewer` und `architektur-pruefer` liegen fertig in `projekt-vorlage/.claude/agents/`. Die anderen sind optionale Vorschläge.
 
 ## Übersicht
 
@@ -34,6 +36,7 @@ Dieser Ordner beschreibt die Agents, die im Projekt WoD-Engine gebaut wurden. Je
 1. Lege `.claude/agents/<name>.md` an. Kopf: `name`, `description`, `tools`, `disallowedTools`, `model`, `color`.
 2. Schreibe die Aufgabe und die Grenzen in den Text unter dem Kopf.
 3. Ersetze Pfade und Begriffe des Quellprojekts durch deine.
-4. Trage den Agent in die Agenten-Regeln deines Projekts ein (`standards/06-agenten-und-modelle.md`).
+4. Schreibt der Agent, trage seinen Bereich unter `agentWriteScopes` in `.claude/hooks/config.json` ein.
+5. Trage den Agent in die Agenten-Regeln deines Projekts ein (`standards/06-agenten-und-modelle.md`).
 
 Siehe auch: `standards/06-agenten-und-modelle.md`.

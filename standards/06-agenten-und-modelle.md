@@ -5,16 +5,16 @@ Ziel: Tokens sparen, Qualität halten.
 ## Grundsatz
 
 - Subagents dürfen jederzeit bei Bedarf eingesetzt werden, auch ungefragt. Sparsam, aber nie auf Kosten der Prüfung.
-- Einfaches auf Sonnet, Schwieriges und Pflicht auf Opus, rein mechanisches Nachziehen der Doku auf Haiku. Das stärkste Modell nur auf ausdrückliche Anweisung.
+- Einfaches auf Sonnet, Schwieriges und Pflicht auf Opus, Suchen, Übersetzen und mechanisches Nachziehen der Doku auf Haiku. Das stärkste Modell nur auf ausdrückliche Anweisung.
 - Pflichtprüfungen werden nie gespart. Ist ein Subagent zu teuer, läuft die Prüfung im Hauptgespräch, aber nie ungeprüft.
 
 ## Regeltabelle
 
 | Aufgabenart | Agent | Modell |
 |---|---|---|
-| Suchen, Dateien und Pläne lesen, Fundstellen sammeln, Zählungen, Testausgaben kürzen | `leser` (sonst `Explore`) | Sonnet |
+| Suchen, Dateien und Pläne lesen, Fundstellen sammeln, Zählungen, Testausgaben kürzen | `leser` (sonst `Explore`) | Haiku |
 | Mechanische Änderungen mit vollständigem Muster | `handwerker` | Sonnet |
-| Übersetzungen eintragen | `uebersetzer` (schreibt nur Wörterbuchdateien) | Sonnet |
+| Übersetzungen eintragen | `uebersetzer` (schreibt nur Wörterbuchdateien) | Haiku |
 | Kalibrier- und Simulationsläufe, Messwerte als Tabelle | `messer` (lesend und ausführend) | Sonnet |
 | Doku nachziehen (Änderungsprotokoll, Konzeptseiten, Zählstellen) | `doku-pfleger` (schreibt nur `docs/` und `CHANGELOG.md`) | Haiku |
 | Inhaltstexte nach freigegebener Handlung | `inhalt-schreiber` | Opus |
@@ -43,7 +43,7 @@ Agent und Modell nach der Tabelle, schreibt vollständige Aufträge, prüft nach
 ## Grenzen aller Agents
 
 - Keine Commits, Pushes, Versionsänderungen. Keine Änderungen an `settings*.json`, Hooks oder `CLAUDE.md`. Keine Secrets.
-- Schreibbereiche je Agent erzwingt der Wächter (`guard.mjs`, Liste `AGENT_WRITE_SCOPES`) für die Datei-Werkzeuge. Bash lässt sich so nicht
+- Schreibbereiche je Agent erzwingt der Wächter (`guard.mjs`, Liste `agentWriteScopes` in `.claude/hooks/config.json`) für die Datei-Werkzeuge. Bash lässt sich so nicht
   begrenzen; dort gilt die Anweisung im Agent-Prompt.
 - Nur lesende Agents haben keine Schreibwerkzeuge.
 

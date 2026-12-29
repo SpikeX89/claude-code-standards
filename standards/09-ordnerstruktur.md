@@ -8,10 +8,11 @@ behalten oder löschen. Vorbild ist ein ausgereiftes Projekt dieses Stacks (Type
 ```bash
 cp -r claude-code-standards/projekt-vorlage/. <neues-projekt>/
 cp claude-code-standards/CLAUDE.vorlage.md <neues-projekt>/CLAUDE.md
+cp -r claude-code-standards/profile/typescript-node/. <neues-projekt>/   # nur bei TypeScript und Node
 cd <neues-projekt> && git init && git config core.hooksPath .githooks
 ```
 
-`projekt-vorlage/.githooks/pre-push` ist der fertige Push-Schutz für `main`. Jeder Ordner enthält eine kurze `README.md` mit seinem Zweck; sie hält leere Ordner im Repository und bleibt als Wegweiser stehen.
+`projekt-vorlage/.githooks/pre-push` ist der fertige Push-Schutz für `main`. Das Profil bringt `package.json`, Lockfile, Konfiguration, `Dockerfile`, Workflows, Versionsdatei und einen kleinen Server mit Tests mit. Fast jeder Ordner enthält eine kurze `README.md` mit seinem Zweck; sie hält leere Ordner im Repository und bleibt als Wegweiser stehen.
 
 ## Baum
 
@@ -26,7 +27,7 @@ cd <neues-projekt> && git init && git config core.hooksPath .githooks
   .editorconfig, .gitignore, .nvmrc
   .claude/                  Einrichtung für Claude Code (siehe 08)
     settings.json           Rechte und Hooks
-    agents/  hooks/  rules/  skills/
+    agents/  hooks/  rules/  skills/  tests/
   .githooks/pre-push        Schutz für main
   .github/workflows/        Prüfläufe (CI, Sicherheitsprüfung)
   src/

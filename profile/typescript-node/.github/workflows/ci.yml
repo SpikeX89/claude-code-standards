@@ -1,0 +1,79 @@
+# Prüfung bei jedem Push und Pull Request. Nichts wird veröffentlicht oder ausgerollt.
+# Actions sind auf den vollen Commit-SHA festgelegt, das Token darf nur lesen.
+# Actions-Minuten sparen: Repository-Variable CI_AKTIV auf „aus“ setzen. Dann laufen die Jobs nur noch von Hand (Reiter „Actions“).
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Typecheck und Tests
+    if: ${{ vars.CI_AKTIV != 'aus' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Abhängigkeiten (genau nach package-lock.json)
+        run: npm ci
+
+      - name: Claude-Code-Einrichtung (Hooks, Rechte, Push-Schutz)
+        run: node --test .claude/tests/einrichtung.test.mjs
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Linter (vergessene await, async-Callbacks)
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Tests
+        run: npx vitest run
+
+      - name: Schwachstellen der Laufzeit-Pakete
+        run: npm audit --omit=dev --audit-level=moderate
+
+  docker:
+    name: Docker-Image bauen und gehärtet starten
+    if: ${{ vars.CI_AKTIV != 'aus' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      # Dieselben Optionen gehören in das Deploy-Skript
+      HAERTUNG_OPTS: --cap-drop ALL --security-opt no-new-privileges:true --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --pids-limit 512 --memory 512m
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Image bauen (wird nicht hochgeladen)
+        run: docker build --pull --tag app:ci .
+
+      - name: Gehärtet starten, Gesundheitsprüfung abwarten, geordnet stoppen
+        run: |
+          # shellcheck disable=SC2086 # HAERTUNG_OPTS soll in einzelne Wörter zerfallen
+          docker run -d --name app --health-interval 5s --health-start-period 5s $HAERTUNG_OPTS app:ci
+          for i in $(seq 1 30); do [ "$(docker inspect -f '{{.State.Health.Status}}' app)" = "healthy" ] && break; sleep 2; done
+          docker logs app 2>&1 | tail -n 40
+          [ "$(docker inspect -f '{{.State.Health.Status}}' app)" = "healthy" ]
+          docker stop -t 10 app
+          [ "$(docker inspect -f '{{.State.ExitCode}}' app)" = "0" ]

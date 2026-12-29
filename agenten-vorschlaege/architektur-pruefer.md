@@ -16,4 +16,4 @@
 
 Ändert nichts.
 
-Die vollständige Beschreibung des Agents steht in `.claude/agents/architektur-pruefer.md` des Quellprojekts. Passe Pfade, Dateinamen und Begriffe an dein Projekt an.
+Die fertige Datei liegt in `projekt-vorlage/.claude/agents/architektur-pruefer.md`.

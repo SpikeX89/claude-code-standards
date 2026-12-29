@@ -45,7 +45,7 @@ npx vitest run
 
 ## Sicherheitsmodell (hat Vorrang vor Funktionen)
 
-Übernimm die Regeln aus `standards/03-sicherheit.md` und trage je Regel Datei und Test des Projekts ein:
+Übernimm die Regeln aus dem Repository `claude-code-standards`, Datei `standards/03-sicherheit.md`, und trage je Regel Datei und Test des Projekts ein:
 Zugriff nur über eine Zugriffsschicht; Geld nur atomar über Buchungsfunktionen; jedes Protokoll; Sperre für alle Anfragen; kein Zustand im Prozess;
 CSRF, Body-Limit, Escape jeder Eingabe, CSP mit Nonce ohne Inline-Handler; Anmeldung, Sitzungen, Passwörter, Sperren; gehärtete Container.
 
@@ -71,9 +71,9 @@ CSRF, Body-Limit, Escape jeder Eingabe, CSP mit Nonce ohne Inline-Handler; Anmel
 
 ## Agenten und Modelle
 
-- Subagents jederzeit bei Bedarf, sparsam, nie auf Kosten der Prüfung. Einfaches auf Sonnet, Schwieriges und Pflichtprüfungen auf Opus, rein mechanische Doku auf Haiku.
+- Subagents jederzeit bei Bedarf, sparsam, nie auf Kosten der Prüfung. Einfaches auf Sonnet, Schwieriges und Pflichtprüfungen auf Opus, Suchen, Übersetzen und mechanische Doku auf Haiku.
 - `security-reviewer` vor jedem Commit zu Routen, Gegenständen, Geldflüssen, Anmeldung, Secrets; `architektur-pruefer` bei Migrationen und Umbauten.
-- Meldungen billiger Agents immer nachprüfen. Agents committen nie. Tabelle: `standards/06-agenten-und-modelle.md`.
+- Meldungen billiger Agents immer nachprüfen. Agents committen nie. Tabelle: Repository `claude-code-standards`, Datei `standards/06-agenten-und-modelle.md`.
 
 ## Regeln für einzelne Bereiche (`.claude/rules/`)
 

@@ -2,4 +2,4 @@
 
 Rechte, Hooks, Agents, Skills und Regeldateien dieses Projekts.
 
-_Noch leer._
+Aufbau und Felder: [`.claude/README.md`](../../.claude/README.md). Hier stehen nur Abweichungen dieses Projekts.

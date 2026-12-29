@@ -7,3 +7,11 @@ dist
 docs
 tests
 *.log
+.github
+.githooks
+scripts
+deploy
+*.pem
+*.key
+*.jks
+*.keystore
