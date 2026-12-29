@@ -23,6 +23,8 @@ Schreibe danach auf Deutsch in einfacher, eindeutiger Fachsprache nach dem Vorbi
 
 ## Tech-Stack und Standardbefehle
 
+<Stack in einem Satz. Die Befehle gelten für das Profil `typescript-node`, sonst ersetzen.>
+
 ```bash
 npm ci
 npx tsc --noEmit
@@ -35,8 +37,7 @@ npx vitest run
 ## Dokumentation
 
 - Einstieg: `docs/README.md`. Verbindliche Regeln: `docs/dokumentationsregeln.md`. Jede Code-Änderung zieht die Doku im selben Arbeitsgang nach.
-- Nur mit Oberfläche: `docs/oberflaeche/` vor jeder Arbeit an Seiten und Komponenten lesen.
-- ADRs: `docs/entscheidungen/`. Offene Punkte: `docs/plaene/offene-punkte.md`. Historie: `docs/versionshistorie.md`, `CHANGELOG.md`.
+- Neue Ordner erst anlegen, wenn es Inhalt gibt. ADRs: `docs/entscheidungen/`. Spezifikationen: `docs/plaene/`. Offene Punkte: `docs/plaene/offene-punkte.md`. Historie: `docs/versionshistorie.md`, `CHANGELOG.md`.
 
 ## Secrets
 
@@ -53,7 +54,7 @@ npx vitest run
 
 ## Sprache und Codestil
 
-- Kommentare, Commit-Nachrichten und sichtbare Texte: <Sprache>. Bestehenden Stil weiterführen. Glossar einhalten (Test).
+- Kommentare, Commit-Nachrichten und sichtbare Texte: <Sprache>. Bestehenden Stil weiterführen. Gleiche Begriffe gleich benennen; gibt es ein Glossar, gilt es.
 
 ## Git-Workflow und Versionen
 
@@ -70,6 +71,12 @@ npx vitest run
 - Der Code gehört Claude: Umbauten, Aufräumen, Zusammenlegen jederzeit, wenn es sinnvoll ist. Sicherheit und Prüfungen bleiben.
 - <Name> entscheidet über Versionsnummern, Neuigkeiten für Nutzer, Fachregeln, Preise, Design, Inhalt und große Umbauten. Claude liefert Messwerte und eine Empfehlung.
 - Klare Bugfixes darf Claude direkt beheben und erklärt sie danach. Offene Werte bekommen einen markierten, kalibrierbaren Vorschlag, nie im Text für Nutzer.
+
+## Abläufe (Skills)
+
+- Größere oder unklare Aufgabe: `spezifikation` vor dem Bau. Kleine Änderungen direkt machen.
+- Fehler: `fehler-beheben`, zuerst ein roter Test.
+- Vor jedem Commit: `verify`. Regeln veraltet oder zu lang: `regeln-pflegen`.
 
 ## Agenten und Modelle
 

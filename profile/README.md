@@ -10,12 +10,12 @@ cp -r ../claude-code-standards/profile/<name>/. .
 | Profil | Wähle es, wenn … | Inhalt |
 |---|---|---|
 | `typescript-node` | das Projekt TypeScript und Node nutzt | Regeln, Pakete, Linter, Tests, Docker, CI |
-| `web-ui` | es Webseiten für Menschen hat | Regeln, Skill `modern-web-standards` |
-| `server-html` | der Server HTML ohne Framework erzeugt (mit `web-ui`) | Regeln |
-| `postgres` | es PostgreSQL nutzt | Regeln |
+| `web-ui` | es Webseiten für Menschen hat | Regeln, Skill `modern-web-standards`, Ordner für Oberfläche |
+| `server-html` | der Server HTML ohne Framework erzeugt (mit `web-ui`) | Regeln, Ordner für Seiten |
+| `postgres` | es PostgreSQL nutzt | Regeln, Ordner für Datenbank |
 | `konten-login` | Nutzer sich anmelden | Regeln |
 | `zahlungen` | es Geld, Guthaben oder Bestände bucht | Regeln |
-| `mehrsprachig` | die Oberfläche mehrere Sprachen hat | Regeln |
+| `mehrsprachig` | die Oberfläche mehrere Sprachen hat | Regeln, Ordner für Wörterbücher |
 
 Die Regeln liegen in `.claude/rules/<profil>.md`. Claude lädt sie, sobald es eine Datei aus `paths:` liest. Passe `paths:` an die Ordner des Projekts an.
 

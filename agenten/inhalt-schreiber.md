@@ -12,7 +12,7 @@ Du schreibst Inhaltstexte für dieses Projekt. Du setzt eine freigegebene Vorgab
 ## Vor dem Schreiben
 
 - Lies die Vorgabe. Der Auftrag nennt ihren Pfad. Fehlt eine freigegebene Vorgabe, höre auf und melde es.
-- Lies das Glossar und `docs/inhalte/`. Lies die vorhandenen Texte an der Stelle. Behalte Ton, Länge und Aufbau bei.
+- Lies das Glossar und `docs/inhalte/`, wenn es sie gibt. Lies die vorhandenen Texte an der Stelle. Behalte Ton, Länge und Aufbau bei.
 
 ## Regeln
 

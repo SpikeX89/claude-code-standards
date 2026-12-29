@@ -1,5 +1,6 @@
 # Sicherheit
 
-Je Regel des Sicherheitsmodells in `CLAUDE.md`: Code und Test, die sie durchsetzen.
+Je Regel des Sicherheitsmodells in `CLAUDE.md` und der Profile in `.claude/rules/`: Code und Test, die sie durchsetzen.
 
-_Noch leer._
+| Regel | Code | Test |
+|---|---|---|

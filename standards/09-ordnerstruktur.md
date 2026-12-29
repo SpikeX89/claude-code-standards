@@ -1,7 +1,6 @@
 # 09 Ordnerstruktur eines neuen Projekts
 
-Jedes neue Projekt bekommt dieselbe Struktur. Das Skelett liegt als `projekt-vorlage/` in diesem Repository: kopieren, Platzhalter ersetzen, leere Ordner
-behalten oder löschen. Vorbild ist ein ausgereiftes Projekt dieses Stacks (TypeScript, Node, PostgreSQL, Docker, Vitest).
+Ein neues Projekt startet klein. Der Kern liegt in `projekt-vorlage/`. Profile bringen ihre Ordner mit. Alle anderen Ordner entstehen erst, wenn es Inhalt gibt.
 
 ## Kopieren
 
@@ -12,63 +11,62 @@ cp -r claude-code-standards/profile/typescript-node/. <neues-projekt>/   # je ge
 cd <neues-projekt> && git init && git config core.hooksPath .githooks
 ```
 
-`projekt-vorlage/.githooks/pre-push` ist der fertige Push-Schutz für `main`. Das Profil `typescript-node` bringt `package.json`, Lockfile, Konfiguration, `Dockerfile`, Workflows, Versionsdatei und einen kleinen Server mit Tests mit. Fast jeder Ordner enthält eine kurze `README.md` mit seinem Zweck; sie hält leere Ordner im Repository und bleibt als Wegweiser stehen.
-
-## Baum
+## Kern (jedes Projekt)
 
 ```
 <projekt>/
   CLAUDE.md                 Regeln des Projekts (aus CLAUDE.vorlage.md)
   README.md                 Einstieg: Zweck, Schnellstart
   CHANGELOG.md              Nutzersprache je Version; "Unveröffentlicht" oben
-  <Versionsdatei>           Pflicht: leere Datei, heißt wie die Version, zum Beispiel 0.1.24 (Regel in 02)
-  package.json, package-lock.json, tsconfig*.json, eslint.config.js, vitest.config.ts
-  Dockerfile, .dockerignore
-  .editorconfig, .gitignore, .nvmrc
+  <Versionsdatei>           Pflicht: leere Datei, heißt wie die Version, zum Beispiel 0.1.0 (Regel in 02)
+  .editorconfig, .gitignore
   .claude/                  Einrichtung für Claude Code (siehe 08)
-    settings.json           Rechte und Hooks
-    agents/  hooks/  rules/  skills/  tests/
   .githooks/pre-push        Schutz für main
-  .github/workflows/        Prüfläufe (CI, Sicherheitsprüfung)
-  src/
-    server.ts               Haupt-Router (oder anderer Einstieg)
-    requestContext.ts       Kontext einer Anfrage
-    browser/                festes CSS und Browser-Skripte
-    data/                   Daten und reine Regeln
-    db/                     ein Repository je Entität
-    engine/                 Fachlogik
-    export/                 Exporte (Markdown, PDF)
-    http/                   Kompression, Datenströme
-    i18n/                   Übersetzung
-    models/                 Typen
-    pages/                  Seiten je Menübereich, je eine Routen-Funktion
-  tests/                    Tests; tests/db/ nur mit Test-Datenbank
-  scripts/                  Skripte für Messung, Prüfung, Wartung
-  deploy/                   Deploy- und Backup-Skripte mit README
-  assets/                   Bilder und feste Dateien
-  docs/                     Dokumentation (siehe 07)
+  tests/                    Tests, je Thema eine Datei
+  docs/
+    README.md               Übersicht und maßgebliche Quellen
+    dokumentationsregeln.md
+    architektur/sicherheit.md   Code und Test je Sicherheitsregel
+    entscheidungen/         ADRs mit Vorlage
+    plaene/                 Spezifikationen, offene-punkte.md
+    versionshistorie.md     technische Historie
 ```
 
-Je nach Projekt kommen hinzu: `app/` (Hülle für eine mobile App, nicht im Docker-Image), `src/mail/`, `src/payments/`, `src/tools/`.
+Das Profil `typescript-node` bringt die Versionsdatei mit. In anderen Projekten legst du sie selbst an.
 
-## Regeln
+## Ordner aus Profilen
 
-1. **Neue Ordner und Dateien gehören an den Platz dieser Tabelle.** Passt nichts, entscheidet eine ADR in `docs/entscheidungen/`.
-2. **Eine Datei, ein Zweck.** Große Dateien teilt man je Bereich; die Dateikarte in `docs/entwicklung/dateikarte.md` nennt Abschnitte und Zeilen.
-3. **Doku spiegelt den Code.** Jeder Ordner unter `src/` hat eine Zeile in `docs/architektur/verzeichnisse-und-module.md`.
-4. **Keine Quelldokumente, keine Secrets, keine Build-Ausgabe im Repository.** Quellen liegen außerhalb des Projekts, Secrets in Dateien außerhalb, `dist/` in `.gitignore`.
-5. **Tests liegen unter `tests/`** und lesen Quelltext nur über einen Helfer, nie die Haupt-Datei direkt.
-6. **Skripte unter `scripts/` importieren keine Seiten.** Seiten importieren Hilfen aus dem Haupt-Router, nur in Funktionen, nie beim Laden.
+| Profil | Ordner und Dateien |
+|---|---|
+| `typescript-node` | `package.json`, Konfiguration, `Dockerfile`, `.dockerignore`, `.nvmrc`, `.github/`, `src/server.ts`, Tests |
+| `web-ui` | `docs/oberflaeche/`, `src/browser/` |
+| `server-html` | `src/pages/`, `src/http/` |
+| `postgres` | `src/db/`, `tests/db/`, `docs/architektur/datenhaltung.md` |
+| `mehrsprachig` | `src/i18n/` |
 
-## Doku-Ordner
+## Ordner bei Bedarf
+
+Lege den Ordner mit diesem Namen an, sobald die erste Datei dafür entsteht. Bringt ein Framework eine eigene Struktur mit, gilt die Struktur des Frameworks.
 
 | Ordner | Inhalt |
 |---|---|
-| `architektur/` | Überblick, Module, Datenhaltung, Sicherheit |
-| `entwicklung/` | Befehle, Konventionen, Konfiguration, Tests, Betrieb, Claude-Code-Einrichtung, Dateikarte |
-| `oberflaeche/` | Tokens, Komponenten, Knöpfe, Interaktion, Layout |
-| `entscheidungen/` | ADRs mit Vorlage `ADR-0000-vorlage.md` |
-| `design/`, `features/`, `inhalte/` | Fachliche Regeln, Feature-Wegweiser, Inhalte |
-| `plaene/` | Pläne und `offene-punkte.md` |
-| `audits/`, `auswertungen/`, `wartung/` | Prüfberichte, Abgleiche, Widersprüche und Lücken |
-| `archiv/` | Veraltetes (nie löschen, was nicht gesichert ist) |
+| `src/engine/` | Fachlogik ohne Oberfläche und Datenbank |
+| `src/data/` | Fachdaten, Konstanten, reine Regeln |
+| `src/models/` | gemeinsame Typen |
+| `src/export/` | Exporte |
+| `scripts/` | Skripte für Messung, Prüfung, Wartung |
+| `deploy/` | Deploy- und Backup-Skripte |
+| `assets/` | Bilder und feste Dateien |
+| `docs/architektur/` | Überblick, Module |
+| `docs/entwicklung/` | Konfiguration, Betrieb, Test-Datenbank, `dateikarte.md` für große Dateien |
+| `docs/features/`, `docs/inhalte/` | Feature-Übersicht, fachliche Regeln und Inhalte |
+| `docs/audits/` | Prüfberichte und Auswertungen |
+| `docs/archiv/` | Veraltetes |
+
+## Regeln
+
+1. Passt eine Datei in keinen Ordner dieser Listen, entscheidet eine ADR in `docs/entscheidungen/`.
+2. Eine Datei hat einen Zweck. Große Dateien teilt man nach Bereichen.
+3. Keine leeren Ordner und keine leeren Doku-Dateien auf Vorrat.
+4. Keine Quelldokumente, keine Secrets und keine Build-Ausgabe im Repository.
+5. Trage jeden neuen Doku-Ordner in `docs/README.md` ein.

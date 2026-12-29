@@ -39,18 +39,7 @@ Ziel: eine Wahrheit je Thema, aktuell, am Code überprüfbar.
 
 ## Ordnung
 
-| Art | Ordner |
-|---|---|
-| Aufbau des Codes | `architektur/` |
-| Arbeit am Projekt | `entwicklung/` |
-| Aussehen und Verhalten der Oberfläche | `oberflaeche/` |
-| Grundlegende Entscheidung | `entscheidungen/` (ADR, durchnummeriert) |
-| Fachliche Regeln, Features | `design/`, `features/` |
-| Fachliche Inhalte (Texte, Daten, Kataloge) | `inhalte/` |
-| Pläne, offene Punkte | `plaene/` |
-| Prüfberichte | `audits/` |
-| Abgleiche, Ist-Analysen | `auswertungen/` |
-| Veraltetes | `archiv/` |
+Die Ordner und ihr Zweck stehen in `standards/09-ordnerstruktur.md`. Ein Ordner entsteht erst mit seiner ersten Datei.
 
 ## Zwei Änderungsprotokolle
 

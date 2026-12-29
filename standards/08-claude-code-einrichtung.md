@@ -11,7 +11,8 @@ Beschreibt die Einrichtung, die jedes Projekt bekommt. Die fertigen Dateien lieg
   hooks/            guard.mjs, redact.mjs, lint-after-edit.mjs, stop-check.mjs, session-start.sh;
                     config.json (Projektwerte), konfiguration.mjs (liest sie)
   agents/           security-reviewer, architektur-pruefer; weitere nach Bedarf
-  skills/           verify, neue-version, abhaengigkeit-aktualisieren, handoff
+  skills/           verify, spezifikation, fehler-beheben, regeln-pflegen,
+                    neue-version, abhaengigkeit-aktualisieren, handoff
   rules/            Regeln für einen Bereich, laden sich beim Lesen passender Dateien (`paths:`)
   tests/            einrichtung.test.mjs
 .githooks/pre-push  sperrt Force-Push und Löschen von main
@@ -52,6 +53,9 @@ bekommen keine Edit-/Write-Werkzeuge. Tabelle und Regeln: siehe 06.
 | Skill | Aufgabe |
 |---|---|
 | `verify` | Befehle aus `CLAUDE.md` ausführen (Typecheck, Linter, Tests), bei Änderungen an `.claude/` auch deren Test; Ergebnis eine Zeile je Schritt; Zahlen der Tests in der Doku nachziehen. |
+| `spezifikation` | Größere Aufgabe vor dem Bau klären: Fragen, prüfbare Kriterien, Freigabe, Bau in Schritten. |
+| `fehler-beheben` | Fehler mit rotem Test nachstellen, Ursache belegen, beheben, grünen Test zeigen. |
+| `regeln-pflegen` | Regeln prüfen, kürzen oder in Tests und Hooks verlagern. Ändert erst nach Freigabe. |
 | `neue-version` | Versionssprung Schritt für Schritt (Nummer, Versionsdatei, Änderungsprotokoll, Historie, Doku, Prüfung, Push, Betriebsdoku). Nur auf Wort des Auftraggebers. |
 | `abhaengigkeit-aktualisieren` | Paket, Node, Image oder Action sicher aktualisieren: Release mindestens 14 Tage alt, Quellen geprüft, Lockfile reproduzierbar. |
 | `handoff` | Übergabe `handoff.md` für die nächste Sitzung; immer neu schreiben, nie anhängen. |

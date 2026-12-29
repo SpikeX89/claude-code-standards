@@ -8,7 +8,7 @@ Framework im Profil `server-html`.
 - Farben, Schriftgrößen, Abstände und Umbruchstellen stehen an **einer** Stelle als Tokens. Im übrigen Code stehen keine festen Werte.
 - Ein neues Token braucht Werte in allen Designs und eine Zeile in der Token-Doku.
 - Neue Teile erweitern einen vorhandenen Baustein, statt ein zweites Muster zu bauen.
-- Tokens, Bausteine und Seitenaufbau sind unter `docs/oberflaeche/` beschrieben. Vor jeder Arbeit an der Oberfläche lesen.
+- Tokens, Bausteine und Seitenaufbau sind unter `docs/oberflaeche/` beschrieben, sobald es sie gibt. Vor jeder Arbeit an der Oberfläche lesen.
 
 ## Bedienung
 

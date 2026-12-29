@@ -1,5 +1,12 @@
 # 02 Arbeitsablauf: Prüfen, Git, Versionen, Deploy
 
+## Aufgabe beginnen
+
+- Kleine Änderung mit klarem Ziel: direkt machen.
+- Neue Funktion, Umbau oder unklarer Auftrag: zuerst eine kurze Spezifikation mit prüfbaren Kriterien (Skill `spezifikation`).
+- Fehler: zuerst mit einem roten Test nachstellen (Skill `fehler-beheben`).
+- Regeln regelmäßig kürzen und Veraltetes streichen (Skill `regeln-pflegen`).
+
 ## Vor jedem Commit
 
 - Typecheck, Linter und alle Tests laufen sauber durch (Skill `verify`). Rot = nicht committen, Ursache beheben.

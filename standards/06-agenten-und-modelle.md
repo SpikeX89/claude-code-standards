@@ -55,7 +55,7 @@ Agent und Modell nach der Tabelle, schreibt vollständige Aufträge, prüft nach
 
 ## Große Dateien
 
-Eine Dateikarte (`docs/entwicklung/dateikarte.md`) nennt Abschnitte und Zeilenbereiche großer Dateien. Zuerst dort nachsehen, dann gezielt
+Hat das Projekt sehr große Dateien, nennt eine Dateikarte (`docs/entwicklung/dateikarte.md`) ihre Abschnitte und Zeilenbereiche. Zuerst dort nachsehen, dann gezielt
 lesen (`offset`/`limit`, Suche mit Kontext). Agents liefern Fundstellen, keine Dateiinhalte. Lange Ausgaben mit `| tail` oder `| grep` kürzen.
 
 ## Stop-Hook

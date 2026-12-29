@@ -15,7 +15,7 @@ Dieses Repository löst das mit fünf Bausteinen:
 |---|---|---|
 | **Standards** | Neun Regeldateien. Sie sagen, wie Claude schreibt, prüft, sichert, dokumentiert und wie ein Projekt aufgebaut ist. | `standards/` |
 | **CLAUDE.md-Vorlage** | Die Datei, die Claude bei jedem Start liest. Sie fasst die Regeln für dein Projekt kurz zusammen. | `CLAUDE.vorlage.md` |
-| **Projekt-Vorlage** | Ein fertiges Skelett mit allen Ordnern, Doku-Stubs, der Claude-Einrichtung (`.claude/`) und einem Schutz für `main`. | `projekt-vorlage/` |
+| **Projekt-Vorlage** | Ein kleines, fertiges Skelett mit Grunddateien, der Claude-Einrichtung (`.claude/`) und einem Schutz für `main`. | `projekt-vorlage/` |
 | **Agents** | Elf fertige, optionale Agents zum Kopieren, zum Beispiel `test-writer`. | `agenten/` |
 | **Profile** | Regeln und Dateien für eine Eigenschaft des Projekts, zum Beispiel `web-ui`, `postgres`, `zahlungen`. | `profile/` |
 
@@ -54,6 +54,7 @@ Programmieren musst du nicht können. Du beschreibst, was du willst. Claude schr
 4. **`CLAUDE.md` anpassen.** Öffne die Datei und ersetze jeden Platzhalter in `<…>`: Projektname, dein Name, Sprache, Solo- oder Team-Projekt, Teststand.
    Streiche, was nicht passt. Sie ist die wichtigste Datei: Claude liest sie bei jedem Start.
 5. **`README.md` und `CHANGELOG.md` des Projekts** ausfüllen. Am Anfang genügt je ein Satz.
+   Ohne das Profil `typescript-node` legst du auch die Versionsdatei an: eine leere Datei mit dem Namen `0.1.0`.
 6. **Claude-Einrichtung anpassen und prüfen.** Die Einrichtung in `.claude/` ist fertig. Passe nur `.claude/hooks/config.json` an, zum Beispiel deine
    Deploy-Skripte. Die Felder erklärt `.claude/README.md`. Danach prüfen:
    ```bash
@@ -78,28 +79,24 @@ Fertig. Alles Weitere entsteht im Gespräch mit Claude.
 
 ## 4. Was im Skelett steckt (`projekt-vorlage/`)
 
-Jeder Ordner enthält eine kurze `README.md`, die seinen Zweck erklärt. Die Übersicht:
+Das Skelett ist klein. Weitere Ordner bringen die Profile mit, oder sie entstehen bei Bedarf.
 
 | Ordner oder Datei | Zweck |
 |---|---|
-| `.claude/` | Fertige Einrichtung für Claude Code: Rechte, Hooks, zwei Prüf-Agents, vier Skills, Test |
+| `.claude/` | Fertige Einrichtung für Claude Code: Rechte, Hooks, zwei Prüf-Agents, sieben Skills, Test |
 | `.githooks/pre-push` | Fertiger Schutz: kein Force-Push und kein Löschen von `main` |
-| `.github/workflows/` | Prüfläufe (CI) |
-| `src/` | Der Code, aufgeteilt in `engine`, `data`, `db`, `pages`, `browser`, `i18n`, `http`, `export`, `models` |
-| `tests/` | Alle Tests; `tests/db/` für Tests mit Datenbank |
-| `docs/` | Die Dokumentation in festen Ordnern |
-| `scripts/`, `deploy/`, `assets/` | Hilfsskripte, Auslieferung, feste Dateien |
-| `README.md`, `CHANGELOG.md`, `.gitignore`, `.editorconfig`, `.nvmrc`, `.dockerignore` | Grunddateien |
+| `tests/` | Alle Tests |
+| `docs/` | Übersicht, Doku-Regeln, Sicherheit, Entscheidungen, Pläne, Versionshistorie |
+| `README.md`, `CHANGELOG.md`, `.gitignore`, `.editorconfig` | Grunddateien |
 
-Die meisten Ordner enthalten zu Beginn nur ihre `README.md`. Lege echte Dateien daneben. Die `README.md` bleibt als Wegweiser stehen, oder du ersetzt sie
-durch bessere Doku. Die ganze Struktur mit Regeln steht in `standards/09-ordnerstruktur.md`.
+Die ganze Struktur mit Regeln steht in `standards/09-ordnerstruktur.md`.
 
 ## 5. Die Standards im Überblick
 
 | Datei | Thema in einem Satz |
 |---|---|
 | `standards/01-zusammenarbeit.md` | Wie Claude mit dir spricht: Anrede, kurze Sätze, erst das Ergebnis, wer was entscheidet |
-| `standards/02-arbeitsablauf.md` | Prüfen vor jedem Commit, Git, Versionsnummern, Abhängigkeiten, Deploy |
+| `standards/02-arbeitsablauf.md` | Aufgabe beginnen, prüfen vor jedem Commit, Git, Versionsnummern, Abhängigkeiten, Deploy |
 | `standards/03-sicherheit.md` | Secrets, Zugriff, Eingaben, Nebenläufigkeit, Container |
 | `standards/04-design-und-oberflaeche.md` | Tokens, Bedienung, Barrierefreiheit, Texte |
 | `standards/05-code-architektur-tests.md` | Befehle, Aufbau des Codes, Migrationen, Tests |
