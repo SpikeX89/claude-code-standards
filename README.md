@@ -83,7 +83,7 @@ Das Skelett ist klein. Weitere Ordner bringen die Profile mit, oder sie entstehe
 
 | Ordner oder Datei | Zweck |
 |---|---|
-| `.claude/` | Fertige Einrichtung für Claude Code: Rechte, Hooks, zwei Prüf-Agents, sieben Skills, Test |
+| `.claude/` | Fertige Einrichtung für Claude Code: Rechte, Hooks, zwei Prüf-Agents, acht Skills, Test |
 | `.githooks/pre-push` | Fertiger Schutz: kein Force-Push und kein Löschen von `main` |
 | `tests/` | Alle Tests |
 | `docs/` | Übersicht, Doku-Regeln, Sicherheit, Entscheidungen, Pläne, Versionshistorie |

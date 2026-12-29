@@ -55,6 +55,7 @@
 ## Deploy und Betrieb
 
 - Deployen, Installieren und rekursives Löschen fragen immer nach.
+- Vor dem ersten Release und vor jedem App-Store-Upload läuft der Skill `vor-veroeffentlichung`.
 - Vor dem Deploy steht fest, wie der Rückweg zur vorigen Version geht.
 - Container laufen gehärtet. Passwörter kommen aus Dateien (`…_FILE`), nie aus Umgebungsvariablen im Klartext.
 - Ändert ein Push etwas Betriebliches (Deploy-Skripte, Docker, Ports, Variablen, Rollen, Backup), wird die

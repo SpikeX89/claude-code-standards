@@ -76,7 +76,7 @@ npx vitest run
 
 - Größere oder unklare Aufgabe: `spezifikation` vor dem Bau. Kleine Änderungen direkt machen.
 - Fehler: `fehler-beheben`, zuerst ein roter Test.
-- Vor jedem Commit: `verify`. Regeln veraltet oder zu lang: `regeln-pflegen`.
+- Vor jedem Commit: `verify`. Vor einem Release: `vor-veroeffentlichung`. Regeln veraltet oder zu lang: `regeln-pflegen`.
 
 ## Agenten und Modelle
 

@@ -32,3 +32,5 @@ Passe `paths:` oben an die Ordner des Projekts an.
 - Weiterleitungen nur auf geprüfte lokale Pfade. Meldungen aus der Adresse nur über feste Kennungen, nie als freier Text.
 - Anfragen haben ein Größenlimit. Uploads haben ein Größenlimit; die Art wird am Inhalt erkannt, nicht an der Endung.
 - Bei HTTPS sendet der Server `Strict-Transport-Security`.
+- Persönliche Antworten tragen `Cache-Control: private, no-store`. Ungeprüfte Köpfe beeinflussen keine zwischengespeicherte Antwort.
+- WebSocket-Verbindungen prüfen `Origin` und verlangen eine gültige Sitzung.

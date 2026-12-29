@@ -43,6 +43,7 @@ Das Profil `typescript-node` bringt die Versionsdatei mit. In anderen Projekten 
 | `server-html` | `src/pages/`, `src/http/` |
 | `postgres` | `src/db/`, `tests/db/`, `docs/architektur/datenhaltung.md` |
 | `mehrsprachig` | `src/i18n/` |
+| `mobile-app` | `docs/pruefungen/geraetetest.md` |
 
 ## Ordner bei Bedarf
 

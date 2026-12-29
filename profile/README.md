@@ -11,6 +11,7 @@ cp -r ../claude-code-standards/profile/<name>/. .
 |---|---|---|
 | `typescript-node` | das Projekt TypeScript und Node nutzt | Regeln, Pakete, Linter, Tests, Docker, CI |
 | `web-ui` | es Webseiten für Menschen hat | Regeln, Skill `modern-web-standards`, Ordner für Oberfläche |
+| `mobile-app` | es eine App für Android oder iOS ist | Regeln, Gerätetest mit 25 Punkten |
 | `server-html` | der Server HTML ohne Framework erzeugt (mit `web-ui`) | Regeln, Ordner für Seiten |
 | `postgres` | es PostgreSQL nutzt | Regeln, Ordner für Datenbank |
 | `konten-login` | Nutzer sich anmelden | Regeln |

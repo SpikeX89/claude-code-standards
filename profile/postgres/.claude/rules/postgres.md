@@ -16,3 +16,5 @@ paths:
 - Neue Tabellen stehen in der Datenhaltungs-Doku. Fremdschlüssel, eindeutige Schlüssel und Prüfungen sichern Regeln in der Datenbank.
 - Die App nutzt eine Rolle mit wenigen Rechten, nie den Superuser.
 - Mehrere Prozesse teilen Sperren und Begrenzer über die Datenbank, nicht über Variablen.
+- Greift ein Client direkt auf die Datenbank zu (zum Beispiel Supabase), hat jede Tabelle Row-Level Security mit Regeln und Tests.
+- Views über Tabellen mit Row-Level Security tragen `security_invoker = true` (ab Version 15).

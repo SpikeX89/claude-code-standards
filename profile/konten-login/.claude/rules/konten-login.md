@@ -16,3 +16,10 @@ paths:
 - Benutzernamen sind eindeutig ohne Unterschied von Groß- und Kleinschreibung.
 - Proxy-Köpfe gelten nur, wenn der Proxy ausdrücklich eingestellt ist.
 - Aktionen der Verwaltung stehen in einem Protokoll mit Vorher und Nachher.
+- Leerzeichen im Passwort sind erlaubt und werden nicht abgeschnitten. Ein Passwort nur aus Leerzeichen ist ungültig.
+- Sichtbare Namen haben einen eingeschränkten Zeichensatz und werden mit NFKC normalisiert. NFKC allein verhindert keine ähnlichen Zeichen.
+- Ein 2FA-Code gilt einmal. Versuche sind begrenzt.
+- JWT: Der Server legt den Algorithmus fest und lehnt `none` ab. SAML und OAuth nur mit gepflegter Bibliothek.
+- Die Begrenzung zählt jeden Anmeldeversuch, auch mehrere in einer Anfrage (GraphQL-Aliase, Stapel).
+- Die E-Mail eines fremden Anbieters kann eine Relay-Adresse sein. Nie als Anzeigenamen verwenden.
+- Konto löschen entfernt oder anonymisiert die Daten. Eine neue Anmeldung mit derselben E-Mail beginnt leer.
