@@ -3,10 +3,10 @@
 ## Vor jedem Commit
 
 - Typecheck, Linter und alle Tests laufen sauber durch (Skill `verify`). Rot = nicht committen, Ursache beheben.
-- Wurde etwas an Oberfläche oder Texten geändert: Handy-Ansicht prüfen und die Übersetzung nachziehen (siehe 04 und 05).
+- Zusätzliche Prüfungen der gewählten Profile ausführen, zum Beispiel Handy-Ansicht oder Übersetzung.
 - Jede Code-Änderung zieht im selben Arbeitsgang die betroffene Doku nach (siehe 07).
-- Pflicht-Review durch einen Security-Reviewer vor Commits zu Routen, Formularen, Geldflüssen, Gegenständen, Anmeldung, Uploads,
-  Admin-Werkzeugen, Deploy und Secrets. Befunde werden im Code bestätigt und behoben, bevor gepusht wird.
+- Pflicht-Review durch einen Security-Reviewer vor Commits zu Zugriff, Formularen, Zahlungen, Anmeldung, Uploads,
+  Verwaltung, Deploy und Secrets. Befunde werden im Code bestätigt und behoben, bevor gepusht wird.
 - Zahlen von Tests und Dateien in der Doku nachziehen, wenn sie sich ändern.
 
 ## Git
@@ -19,8 +19,7 @@
 - Keine Geschichte umschreiben (`rebase`, `reset --hard`, `filter-branch`) ohne Rückfrage. Hat der Push einen Konflikt: holen,
   zusammenführen (`git merge`), erneut pushen.
 - Keine Pull-Requests, außer der Auftraggeber verlangt sie.
-- Keine Secrets, Schlüssel, Keystores oder `google-services.json` ins Repository.
-- Zweites Repository für Quellen und Betriebsdoku: Quellen kommen nie in die Engine.
+- Keine Secrets, Schlüssel oder Keystores ins Repository.
 
 ## Versionen
 
@@ -35,8 +34,8 @@
   2. Die leere Versionsdatei im Hauptordner mit `git mv` umbenennen (Release-Skript oder von Hand). Fehlt sie, neu anlegen.
   3. `CHANGELOG.md`: `## Unveröffentlicht` wird `## <Version> – <Datum>`; kurze Punkte in Nutzersprache, Admin-Punkte mit „(Admin)“.
   4. Technischen Eintrag unten in `docs/versionshistorie.md` anhängen.
-  5. Prüfen, committen, auf Arbeitsbranch und `main` pushen, Betriebsdoku im zweiten Repository neu erzeugen.
-- Neuigkeiten für Nutzer (z. B. `/aktuelles`) nur auf ausdrückliches Wort des Auftraggebers.
+  5. Prüfen, committen und nach den Git-Regeln pushen.
+- Neuigkeiten für Nutzer nur auf ausdrückliches Wort des Auftraggebers.
 - Sicherheitsfehler werden sofort gepusht, mit dem Hinweis dazu.
 
 ## Abhängigkeiten
@@ -47,11 +46,11 @@
 ## Deploy und Betrieb
 
 - Deployen, Installieren und rekursives Löschen fragen immer nach.
-- Kanäle: stabil und Beta. Beta läuft als Rückfall-Version eine Version hinter stabil.
+- Vor dem Deploy steht fest, wie der Rückweg zur vorigen Version geht.
 - Container laufen gehärtet. Passwörter kommen aus Dateien (`…_FILE`), nie aus Umgebungsvariablen im Klartext.
-- Ändert ein Push etwas Betriebliches (Deploy-Skripte, Docker, Ports, Variablen, Datenbank-Rollen, neue Tabellen, Branches, Backup), wird die
-  Betriebsdoku im zweiten Repository im selben Arbeitsgang nachgezogen.
-- Neue Tabellen mit Sitzungs-, Geräte- oder Geheimnisdaten kommen in die Aufräumliste des Skripts, das Daten von stabil nach Beta kopiert.
+- Ändert ein Push etwas Betriebliches (Deploy-Skripte, Docker, Ports, Variablen, Rollen, Backup), wird die
+  Betriebsdoku im selben Arbeitsgang nachgezogen.
+- Kopien echter Daten für Tests enthalten keine Sitzungen, Geräte- oder Geheimnisdaten.
 
 ## Sitzungsende
 

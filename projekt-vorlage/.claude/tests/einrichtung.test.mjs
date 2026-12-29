@@ -417,6 +417,14 @@ describe(".githooks/pre-push", () => {
   });
 });
 
+describe("Regeldateien", () => {
+  it("jede Datei unter .claude/rules/ gilt nur für bestimmte Pfade", () => {
+    for (const file of readdirSync(path.join(root, ".claude", "rules")).filter((f) => f.endsWith(".md"))) {
+      assert.match(read(`.claude/rules/${file}`), /^---\n(?:.*\n)*?paths:\n {2}- ".+"\n/, file);
+    }
+  });
+});
+
 describe("Agents und Skills", () => {
   const agents = readdirSync(path.join(root, ".claude", "agents")).filter((f) => f.endsWith(".md"));
 

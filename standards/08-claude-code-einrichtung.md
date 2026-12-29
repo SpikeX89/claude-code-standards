@@ -60,7 +60,8 @@ bekommen keine Edit-/Write-Werkzeuge. Tabelle und Regeln: siehe 06.
 
 Eine Datei je Bereich mit `paths:` im Kopf; Claude lädt sie, sobald eine passende Datei gelesen oder geändert wird. Wer Dateien nur per
 Skript ändert, liest die Regeldatei vorher selbst. Neue Regeln für nur einen Bereich kommen dorthin, nicht in `CLAUDE.md`.
-Eine Regeldatei ohne `paths:` lädt Claude in jeder Sitzung. Typische Dateien: `oberflaeche.md`, `neue-inhalte.md`, `deploy-betrieb.md`, `agenten.md`.
+Eine Regeldatei ohne `paths:` lädt Claude in jeder Sitzung. Profile bringen ihre Regeldatei mit (`profile/README.md`).
+Typische eigene Dateien eines Projekts: `neue-inhalte.md`, `deploy-betrieb.md`.
 
 ## Git-Schutz für `main`
 

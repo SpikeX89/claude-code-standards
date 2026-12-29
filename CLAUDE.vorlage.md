@@ -35,7 +35,7 @@ npx vitest run
 ## Dokumentation
 
 - Einstieg: `docs/README.md`. Verbindliche Regeln: `docs/dokumentationsregeln.md`. Jede Code-Änderung zieht die Doku im selben Arbeitsgang nach.
-- Oberflächen-Regeln: `docs/oberflaeche/`. Vor jeder Arbeit an Seiten und Komponenten lesen.
+- Nur mit Oberfläche: `docs/oberflaeche/` vor jeder Arbeit an Seiten und Komponenten lesen.
 - ADRs: `docs/entscheidungen/`. Offene Punkte: `docs/plaene/offene-punkte.md`. Historie: `docs/versionshistorie.md`, `CHANGELOG.md`.
 
 ## Secrets
@@ -45,14 +45,15 @@ npx vitest run
 
 ## Sicherheitsmodell (hat Vorrang vor Funktionen)
 
-Übernimm die Regeln aus dem Repository `claude-code-standards`, Datei `standards/03-sicherheit.md`, und trage je Regel Datei und Test des Projekts ein:
-Zugriff nur über eine Zugriffsschicht; Geld nur atomar über Buchungsfunktionen; jedes Protokoll; Sperre für alle Anfragen; kein Zustand im Prozess;
-CSRF, Body-Limit, Escape jeder Eingabe, CSP mit Nonce ohne Inline-Handler; Anmeldung, Sitzungen, Passwörter, Sperren; gehärtete Container.
+- Zugriff nur über eine Zugriffsschicht; jede Aktion mit einer ID prüft dort Besitz und Rechte. Der Server prüft alles.
+- Jede Eingabe hat Grenzen und kommt nie ungeprüft in SQL, Befehle, Pfade, HTML oder Adressen.
+- Zusammengehörige Änderungen sind atomar. Kein dauerhafter Zustand im Prozess.
+- Regeln der gewählten Profile: `.claude/rules/`. Code und Test je Regel: `docs/architektur/sicherheit.md`.
+- Regeln nur für dieses Projekt: <…>
 
 ## Sprache und Codestil
 
 - Kommentare, Commit-Nachrichten und sichtbare Texte: <Sprache>. Bestehenden Stil weiterführen. Glossar einhalten (Test).
-- Mehrsprachigkeit: neue Texte als ganze Sätze; jede neue Anzeige hat eine Übersetzung. Eigennamen nie übersetzen. Admin-Seiten nie übersetzen.
 
 ## Git-Workflow und Versionen
 
@@ -66,20 +67,16 @@ CSRF, Body-Limit, Escape jeder Eingabe, CSP mit Nonce ohne Inline-Handler; Anmel
 ## Eigentum am Code und Entscheidungen
 
 - Der Code gehört Claude: Umbauten, Aufräumen, Zusammenlegen jederzeit, wenn es sinnvoll ist. Sicherheit und Prüfungen bleiben.
-- <Name> entscheidet über Versionsnummern, Neuigkeiten für Nutzer, Balance, Wirtschaft, Design, Inhalt und große Umbauten. Claude liefert Messwerte und eine Empfehlung.
+- <Name> entscheidet über Versionsnummern, Neuigkeiten für Nutzer, Fachregeln, Preise, Design, Inhalt und große Umbauten. Claude liefert Messwerte und eine Empfehlung.
 - Klare Bugfixes darf Claude direkt beheben und erklärt sie danach. Offene Werte bekommen einen markierten, kalibrierbaren Vorschlag, nie im Text für Nutzer.
 
 ## Agenten und Modelle
 
 - Subagents jederzeit bei Bedarf, sparsam, nie auf Kosten der Prüfung. Einfaches auf Sonnet, Schwieriges und Pflichtprüfungen auf Opus, Suchen, Übersetzen und mechanische Doku auf Haiku.
-- `security-reviewer` vor jedem Commit zu Routen, Gegenständen, Geldflüssen, Anmeldung, Secrets; `architektur-pruefer` bei Migrationen und Umbauten.
+- `security-reviewer` vor jedem Commit zu Zugriff, Zahlungen, Anmeldung, Uploads, Deploy, Secrets; `architektur-pruefer` bei Migrationen und Umbauten.
 - Meldungen billiger Agents immer nachprüfen. Agents committen nie. Tabelle: Repository `claude-code-standards`, Datei `standards/06-agenten-und-modelle.md`.
 
 ## Regeln für einzelne Bereiche (`.claude/rules/`)
 
-| Datei | Inhalt | lädt bei |
-| --- | --- | --- |
-| `oberflaeche.md` | Oberfläche, feste Regeln | Seiten, Browser-Dateien, UI-Bausteine |
-| `neue-inhalte.md` | Checkliste für neue Inhalte | Quelltext |
-| `deploy-betrieb.md` | Deploy, Pfade, Images | `deploy/`, `Dockerfile` |
-| `agenten.md` | Agenten und Modelle | `.claude/agents/` |
+Claude lädt eine Regeldatei, sobald es eine Datei aus ihrem `paths:` liest. Gewählte Profile: <typescript-node, web-ui, …>.
+Eigene Bereiche dieses Projekts: <zum Beispiel `neue-inhalte.md`, `deploy-betrieb.md`>.

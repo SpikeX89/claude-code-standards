@@ -1,75 +1,39 @@
-# 05 Code, Architektur, Tests, Texte
+# 05 Code, Architektur, Tests
 
-Standard-Stack: TypeScript, Node, PostgreSQL, Docker, Vitest. Bei anderem Stack die Regeln sinngemäß anwenden.
+Diese Regeln gelten für jede Sprache. Regeln für einen Stack stehen in den Profilen `typescript-node`, `postgres` und `mehrsprachig`.
 
 ## Standardbefehle
 
-```bash
-npm ci                   # Abhängigkeiten genau nach package-lock.json
-npx tsc --noEmit         # Typecheck
-npm run lint             # Linter (ESLint + typescript-eslint)
-npx vitest run           # Tests
-```
-
-Ein Skill `verify` führt die vier Schritte aus und meldet je Schritt eine Zeile. Die Zeitgrenze je Test ist 30 s. Tests mit Datenbank laufen
-gegen eine Wegwerf-Datenbank (eigener Cluster, nicht die echte). Die Zahl der Testdateien und Tests steht in `CLAUDE.md` und wird nachgezogen.
+- `CLAUDE.md` nennt die genauen Befehle für Installation, Typecheck, Linter, Tests und einen einzelnen Test.
+- Der Skill `verify` führt sie aus und meldet je Schritt eine Zeile.
+- Die Installation folgt genau der Lockdatei.
 
 ## Architektur
 
-- Ein **Haupt-Router** rendert HTML inline und enthält Seitenrahmen, Menü und die großen Abläufe.
-- **Seiten je Menübereich** in `src/pages/<bereich>.ts`, je mit eigener Routen-Funktion, die der Haupt-Router an der alten Stelle aufruft.
-  Ein Bereich importiert Hilfen aus dem Haupt-Router; Querverweise zwischen Bereichen stehen nur in Funktionen, nie beim Laden.
-  Tests und Skripte importieren nie einen Bereich. Weitere Aufteilung nur auf Freigabe: je Version ein Bereich, nur verschieben, alt/neu vergleichen.
-- `src/engine/` Fachlogik, `src/data/` Daten und reine Regeln, `src/db/` **ein Repository je Entität**, `src/i18n/` Übersetzung,
-  `src/http/` Kompression und Datenströme, `src/export/` Exporte, `deploy/` Skripte.
-- Tests lesen Quelltext nur über einen Helfer (`serverSource()`), nie die Haupt-Datei direkt.
-- Eine Anfrage hat einen Kontext (Konto, Pfad, Sprache, Ansicht, Zwischenspeicher) aus einer Datei.
-- Zwei Prozesse je Umgebung: Anwendungs-Server und Verwaltung (nur Admin-Seiten, nur aus dem LAN), beide unter einer gemeinsamen Datenbank-Sperre.
-- Große Dateien nicht mehrfach lesen: eine Dateikarte nennt Abschnitte und Zeilenbereiche. Danach gezielt lesen.
+- Fachlogik ist von Oberfläche, Datenbank und fremden Diensten getrennt und ohne sie testbar.
+- Abhängigkeiten zeigen in eine Richtung: Oberfläche → Fachlogik → Datenzugriff. Keine Kreise.
+- Dem vorhandenen Muster folgen. Ein zweites Muster braucht einen Grund.
+- Die einfachste Lösung wählen, die den Auftrag erfüllt. Keine Abstraktion für einen Bedarf, den es noch nicht gibt.
+- Große Dateien nach Bereichen teilen. Beim Verschieben nur verschieben und das Verhalten vorher und nachher vergleichen.
 - Eine ADR (Architekturentscheidung) für jede Entscheidung mit Tragweite (neues Modul, neuer Prozess, neue Abhängigkeit).
 
 ## Daten und Migrationen
 
-- Ein Repository je Entität; Geld und Ressourcen nur über deren Funktionen (siehe 03).
-- Neue Tabellen werden in der Datenhaltungs-Doku beschrieben. Tabellen mit Sitzungs- oder Geheimnisdaten kommen in die Aufräumliste.
-- **Startmigrationen:** einmalig (Merker in den Einstellungen), nur im Anwendungsprozess, mit festen IDs statt `LIKE`, idempotent.
-  Gestrichene Inhalte mit Ersatz (`…_ALIASES`) und nur bei betroffenem Bestand einer Migration.
+- Eine Migration läuft einmal oder ohne Schaden mehrfach. Sie hat einen Rückweg oder eine Sicherung.
+- Die vorige Version der App kann das neue Schema lesen, solange beide laufen können.
 - Bestandsschutz: Wer etwas schon nutzt, behält es, wenn eine Regel strenger wird.
-- Neue Werte sind als „Vorschlag“ kalibrierbar (Einstellung) und nicht im Nutzertext markiert.
 
 ## Tests
 
-- **Jede Änderung am Quelltext hat einen Test** (Verhalten, Grenzfälle, Angriffsfälle). Ein Stop-Hook meldet Quelltext ohne Test.
-- Tests zu Geldflüssen und Datenbank-Verhalten mit dem stärkeren Modell schreiben.
-- Eigene Tests sichern Regeln ab (Glossar, Farben, Knopfreihen, mobile Ansicht, Übersetzung, Version). Eine neue Projektregel bekommt, wo möglich, einen Test.
-- Zufall in Tests mit festem Seed (`Dice(seed)`), im Betrieb nur mit frischem Seed.
-- Messskripte für Balance (Siegquoten, Wirtschaft, Dauer) laufen über einen `messer`-Agent und liefern Tabellen, keine Bewertung.
+- **Jede Änderung am Verhalten hat einen Test** (Verhalten, Grenzfälle, Angriffsfälle). Ein Stop-Hook meldet Quelltext ohne Test.
+- Tests prüfen Verhalten, nicht den Text des Quellcodes.
+- Tests laufen ohne Netz, mit festem Startwert für Zufall und steuerbarer Zeit.
+- Tests mit Datenbank laufen gegen eine Wegwerf-Datenbank, nie gegen die echte.
+- Eine neue Projektregel bekommt, wo möglich, einen Test.
 - Rot heißt: Ursache beheben. Einen Test nie überspringen, abschwächen oder löschen, damit er grün wird.
 
-## Mehrsprachigkeit (Deutsch Quelle, Englisch beim Ausliefern)
+## Checklisten und Werte
 
-- Neue Anzeigetexte als **ganze Sätze** schreiben. Mehrzahl über `plural()`. Jeder neue Text braucht eine englische Übersetzung.
-- Werkzeuge: `scripts/i18nTodo.mts` (offene Texte), `scripts/i18nMerge.mts` (übernehmen, `--prune` entfernt Verwaiste, Zeile `<id>\t=` ignoriert technische Texte).
-- **Eigennamen von Nutzern werden nie übersetzt** (Konto, Gruppe, selbst vergebene Namen): im HTML, in Meldungen und in Benachrichtigungen
-  über eine feste Markierungs-Funktion. Ersatztexte wie „dein Konto“ nie markieren.
-- **Admin-Seiten werden nie übersetzt.** Push-Texte deutsch schreiben und ins Wörterbuch eintragen.
-- Ein Stop-Hook meldet fehlende Übersetzungen; ein Agent `uebersetzer` trägt sie ein.
-
-## Checkliste für neue Inhalte
-
-Je Projekt eine Checkliste in `.claude/rules/neue-inhalte.md`. Tests schlagen an, wenn etwas fehlt. Typische Punkte:
-
-- Neue Seite: Tutorial-Text, Wiki-Link, Zeile in der Feature-Übersicht, Feedback-Bereich, Eintrag im Handy-Test.
-- Neue Admin-Seite: in die richtige Menügruppe und in die Liste der Nur-Admin-Pfade; nicht übersetzen.
-- Neuer Begriff: Eintrag im Begriffsverzeichnis (Glossar).
-- Neue noch nicht freigegebene Funktion: Eintrag in einer Vorschau-Liste und überall über eine Prüfung (`previewFeatureAllowed`) absichern.
-- Neue kostenpflichtige Funktion: Schlüssel in der zentralen Liste; Kauf-Links mit Rückweg.
-- Neue Benachrichtigung: jede hat ein Ziel (`push.url`). Meldungen nur für Admins mit `kind: "admin"`.
-- PDFs nur über den eigenen Erzeuger, keine Bibliothek.
-
-## Entscheidungen zu Werten und Inhalten
-
-- Größere Änderungen an Fachregeln, Preisen, Schwierigkeit oder Wirtschaft nur nach ausdrücklicher Freigabe. Claude liefert Messwerte, Einschätzung und Empfehlung.
-- Werte werden kalibriert und mit Prüfskripten gemessen, nicht geschätzt.
-- Keine Schleifen, in denen Herstellen, Tauschen oder Verkaufen mehr bringt, als es kostet.
-- Quellen (PDF, Tabellen, Fremdmaterial) liegen in einem eigenen Repository, nie im Projekt. Fremde Inhalte nur mit Lizenzvermerk.
+- Braucht eine neue Seite, Funktion oder ein neuer Inhalt mehrere Einträge, steht die Checkliste in `.claude/rules/` des Projekts.
+- Größere Änderungen an Fachregeln und Preisen nur nach ausdrücklicher Freigabe. Claude liefert Messwerte, Einschätzung und Empfehlung.
+- Werte messen, nicht schätzen. Fremde Inhalte nur mit Lizenzvermerk.

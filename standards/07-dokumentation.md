@@ -20,17 +20,16 @@ Ziel: eine Wahrheit je Thema, aktuell, am Code überprüfbar.
 | Farbe, Schrift, Abstand, Umbruchstelle | Token im Code (alle Designs) und Token-Doku; Kontrast prüfen |
 | neues Interaktionsverhalten | Interaktions-Doku |
 | neues Modul, neuer Prozess, neue Abhängigkeit | Architektur-Doku; bei Tragweite eine ADR |
-| neue Tabelle | Datenhaltungs-Doku; Sitzungs-/Geheimnisdaten auch in die Aufräumliste |
+| neue Tabelle | Datenhaltungs-Doku |
 | neue Umgebungsvariable | Konfigurations-Doku |
-| neue Route oder Seite | Feature-Übersicht, Tutorial-Text, Wiki-Link |
+| neue Route oder Seite | Feature-Übersicht und die Checkliste des Projekts |
 | geänderte Geschäftsregel | Feature- oder Konzept-Doku; Werte als *Vorschlag* oder *Entscheidung* kennzeichnen |
 | Entscheidung des Auftraggebers | Versionshistorie; gilt sie dauerhaft, in `CLAUDE.md` bzw. die passende Regeldatei; offene Frage schließen |
 | Änderung der Claude-Code-Einrichtung | Einrichtungs-Doku und der Test, der sie prüft |
 | Sicherheitsregel | `CLAUDE.md` (maßgeblich) und Sicherheits-Doku (Verweis) |
 | neue Version | Versionsdatei, `package.json`, Änderungsprotokoll (Nutzersprache), technischer Eintrag in der Versionshistorie |
 | neue Doku-Datei | in `docs/README.md` eintragen |
-| Betrieb (Deploy, Docker, Ports, Variablen, Rollen, Backup) | Betriebsdoku im zweiten Repository nachziehen |
-| neue Quelle (PDF, Tabelle) | nur ins Quellen-Repository, nie ins Projekt |
+| Betrieb (Deploy, Docker, Ports, Variablen, Rollen, Backup) | Betriebsdoku nachziehen |
 
 ## Vor dem Abschluss prüfen
 

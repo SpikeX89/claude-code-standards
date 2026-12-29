@@ -16,9 +16,9 @@ Dieses Repository löst das mit vier Bausteinen:
 | **Standards** | Neun Regeldateien. Sie sagen, wie Claude schreibt, prüft, sichert, dokumentiert und wie ein Projekt aufgebaut ist. | `standards/` |
 | **CLAUDE.md-Vorlage** | Die Datei, die Claude bei jedem Start liest. Sie fasst die Regeln für dein Projekt kurz zusammen. | `CLAUDE.vorlage.md` |
 | **Projekt-Vorlage** | Ein fertiges Skelett mit allen Ordnern, Doku-Stubs, der Claude-Einrichtung (`.claude/`) und einem Schutz für `main`. | `projekt-vorlage/` |
-| **Profile** | Zusätzliche Dateien für einen Stack. Zurzeit: `typescript-node` mit Paketen, Linter, Tests, Docker und CI. | `profile/` |
+| **Profile** | Regeln und Dateien für eine Eigenschaft des Projekts, zum Beispiel `web-ui`, `postgres`, `zahlungen`. | `profile/` |
 
-Die Regeln sind für **Apps mit TypeScript, Node, PostgreSQL, Docker und Vitest** geschrieben. Bei einem anderen Stack gelten sie sinngemäß.
+Die Standards gelten für jede Sprache. Regeln für einen Stack oder eine Funktion stehen in den Profilen (`profile/README.md`).
 
 ## 2. Was du brauchst
 
@@ -41,7 +41,7 @@ Programmieren musst du nicht können. Du beschreibst, was du willst. Claude schr
    git init
    cp -r ../claude-code-standards/projekt-vorlage/. .
    cp ../claude-code-standards/CLAUDE.vorlage.md CLAUDE.md
-   # nur bei TypeScript und Node:
+   # je zutreffendem Profil eine Zeile (Auswahl: profile/README.md), zum Beispiel:
    cp -r ../claude-code-standards/profile/typescript-node/. .
    ```
 3. **Push-Schutz einschalten.** Er verhindert, dass `main` überschrieben oder gelöscht wird:
@@ -97,9 +97,9 @@ durch bessere Doku. Die ganze Struktur mit Regeln steht in `standards/09-ordners
 |---|---|
 | `standards/01-zusammenarbeit.md` | Wie Claude mit dir spricht: Anrede, kurze Sätze, erst das Ergebnis, wer was entscheidet |
 | `standards/02-arbeitsablauf.md` | Prüfen vor jedem Commit, Git, Versionsnummern, Abhängigkeiten, Deploy |
-| `standards/03-sicherheit.md` | Secrets, Zugriff, Geld, Anfragen, Anmeldung, Container |
-| `standards/04-design-und-oberflaeche.md` | Farben und Schrift als Tokens, Handy zuerst, Knöpfe, Barrierefreiheit |
-| `standards/05-code-architektur-tests.md` | Befehle, Aufbau des Codes, Datenbank-Änderungen, Tests, Übersetzung |
+| `standards/03-sicherheit.md` | Secrets, Zugriff, Eingaben, Nebenläufigkeit, Container |
+| `standards/04-design-und-oberflaeche.md` | Tokens, Bedienung, Barrierefreiheit, Texte |
+| `standards/05-code-architektur-tests.md` | Befehle, Aufbau des Codes, Migrationen, Tests |
 | `standards/06-agenten-und-modelle.md` | Welcher Hilfs-Agent und welches Modell welche Aufgabe übernimmt |
 | `standards/07-dokumentation.md` | Doku immer im selben Arbeitsgang nachziehen; wo was steht |
 | `standards/08-claude-code-einrichtung.md` | Der Inhalt von `.claude/`: Rechte, Hooks, Agents, Skills |
@@ -111,7 +111,7 @@ Lies zuerst 01, 02 und 03. Die anderen schlägst du nach, wenn das Thema auftauc
 
 - **Claude spricht dich mit Namen an** und antwortet kurz: erst das Ergebnis, dann nur das Nötige.
 - **Nichts wird committet, solange die Prüfung rot ist.** Typecheck, Linter und Tests laufen vor jedem Commit.
-- **Du entscheidest** über Versionsnummern, Aussehen, Spielregeln und große Umbauten. Claude schlägt vor und begründet mit Zahlen.
+- **Du entscheidest** über Versionsnummern, Aussehen, Fachregeln und große Umbauten. Claude schlägt vor und begründet mit Zahlen.
 - **`main` ist heilig.** Es wird nie überschrieben oder gelöscht. Fehler werden mit einem neuen Commit behoben.
 - **Keine Geheimnisse im Repository.** Passwörter, Schlüssel und Tokens stehen in Dateien außerhalb. Claude fragt nie danach.
 - **Doku und Code gehören zusammen.** Jede Änderung zieht die Doku im selben Schritt nach.
@@ -142,8 +142,8 @@ Prüfregeln.
 **Wo ändere ich die Standards?** In diesem Repository. Danach kopierst du die neue Fassung in laufende Projekte, oder du lässt Claude die Unterschiede
 einarbeiten.
 
-**Funktioniert das mit Python oder anderen Sprachen?** Die Struktur und die Arbeitsregeln ja. Befehle (Typecheck, Linter, Tests) tauschst du in
-`CLAUDE.md` und in `standards/05-code-architektur-tests.md` aus.
+**Funktioniert das mit Python oder anderen Sprachen?** Ja. Lass das Profil `typescript-node` weg. Trage die Befehle (Typecheck, Linter, Tests) in
+`CLAUDE.md` ein und ersetze die `npm`-Zeilen in `.claude/settings.json`.
 
 **Claude fragt mich dauernd?** Dann fehlt eine Freigabe. Trage sie in `CLAUDE.md` ein (zum Beispiel „committen und pushen ohne Rückfrage, wenn die
 Prüfung grün ist“) oder erlaube den Befehl in `.claude/settings.json`.

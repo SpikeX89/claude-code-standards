@@ -15,13 +15,13 @@ Ziel: Tokens sparen, Qualität halten.
 | Suchen, Dateien und Pläne lesen, Fundstellen sammeln, Zählungen, Testausgaben kürzen | `leser` (sonst `Explore`) | Haiku |
 | Mechanische Änderungen mit vollständigem Muster | `handwerker` | Sonnet |
 | Übersetzungen eintragen | `uebersetzer` (schreibt nur Wörterbuchdateien) | Haiku |
-| Kalibrier- und Simulationsläufe, Messwerte als Tabelle | `messer` (lesend und ausführend) | Sonnet |
+| Messläufe, Messwerte als Tabelle | `messer` (lesend und ausführend) | Sonnet |
 | Doku nachziehen (Änderungsprotokoll, Konzeptseiten, Zählstellen) | `doku-pfleger` (schreibt nur `docs/` und `CHANGELOG.md`) | Haiku |
-| Inhaltstexte nach freigegebener Handlung | `inhalt-schreiber` | Opus |
-| Tests schreiben | `test-writer` (schreibt nur unter `tests/`) | Sonnet; bei Geldflüssen und Datenbank mit Opus |
-| Sicherheitsmodell prüfen (Routen, Gegenstände, Geldflüsse, Anmeldung, Uploads, Admin, Deploy, Secrets) | `security-reviewer` (nur lesend) | Opus, immer, vor dem Commit |
+| Inhaltstexte nach freigegebener Vorgabe | `inhalt-schreiber` | Opus |
+| Tests schreiben | `test-writer` (schreibt nur unter `tests/`) | Sonnet; bei Zahlungen und Datenbank mit Opus |
+| Sicherheitsmodell prüfen (Zugriff, Zahlungen, Anmeldung, Uploads, Verwaltung, Deploy, Secrets) | `security-reviewer` (nur lesend) | Opus, immer, vor dem Commit |
 | Migrationen, Architektur, Umbauten, neue Systeme | `architektur-pruefer` (nur lesend) | Opus, vor dem Bau und vor dem Commit |
-| Entscheidungen, Balance, Wirtschaft, Rückfragen | Hauptgespräch | wie eingestellt |
+| Entscheidungen, Fachregeln, Rückfragen | Hauptgespräch | wie eingestellt |
 
 Der **Manager** (Agent `manager`, Opus) ist das Hauptgespräch als Projektleiter: Start mit `claude --agent manager`. Er bespricht, plant, wählt
 Agent und Modell nach der Tabelle, schreibt vollständige Aufträge, prüft nach und liefert nach grüner Prüfung. Er ersetzt keinen Pflichtprüfer.

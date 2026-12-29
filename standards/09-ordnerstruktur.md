@@ -8,11 +8,11 @@ behalten oder löschen. Vorbild ist ein ausgereiftes Projekt dieses Stacks (Type
 ```bash
 cp -r claude-code-standards/projekt-vorlage/. <neues-projekt>/
 cp claude-code-standards/CLAUDE.vorlage.md <neues-projekt>/CLAUDE.md
-cp -r claude-code-standards/profile/typescript-node/. <neues-projekt>/   # nur bei TypeScript und Node
+cp -r claude-code-standards/profile/typescript-node/. <neues-projekt>/   # je gewähltes Profil eine Zeile, siehe profile/README.md
 cd <neues-projekt> && git init && git config core.hooksPath .githooks
 ```
 
-`projekt-vorlage/.githooks/pre-push` ist der fertige Push-Schutz für `main`. Das Profil bringt `package.json`, Lockfile, Konfiguration, `Dockerfile`, Workflows, Versionsdatei und einen kleinen Server mit Tests mit. Fast jeder Ordner enthält eine kurze `README.md` mit seinem Zweck; sie hält leere Ordner im Repository und bleibt als Wegweiser stehen.
+`projekt-vorlage/.githooks/pre-push` ist der fertige Push-Schutz für `main`. Das Profil `typescript-node` bringt `package.json`, Lockfile, Konfiguration, `Dockerfile`, Workflows, Versionsdatei und einen kleinen Server mit Tests mit. Fast jeder Ordner enthält eine kurze `README.md` mit seinem Zweck; sie hält leere Ordner im Repository und bleibt als Wegweiser stehen.
 
 ## Baum
 
@@ -56,7 +56,7 @@ Je nach Projekt kommen hinzu: `app/` (Hülle für eine mobile App, nicht im Dock
 1. **Neue Ordner und Dateien gehören an den Platz dieser Tabelle.** Passt nichts, entscheidet eine ADR in `docs/entscheidungen/`.
 2. **Eine Datei, ein Zweck.** Große Dateien teilt man je Bereich; die Dateikarte in `docs/entwicklung/dateikarte.md` nennt Abschnitte und Zeilen.
 3. **Doku spiegelt den Code.** Jeder Ordner unter `src/` hat eine Zeile in `docs/architektur/verzeichnisse-und-module.md`.
-4. **Keine Quelldokumente, keine Secrets, keine Build-Ausgabe im Repository.** Quellen liegen im zweiten Repository, Secrets in Dateien außerhalb, `dist/` in `.gitignore`.
+4. **Keine Quelldokumente, keine Secrets, keine Build-Ausgabe im Repository.** Quellen liegen außerhalb des Projekts, Secrets in Dateien außerhalb, `dist/` in `.gitignore`.
 5. **Tests liegen unter `tests/`** und lesen Quelltext nur über einen Helfer, nie die Haupt-Datei direkt.
 6. **Skripte unter `scripts/` importieren keine Seiten.** Seiten importieren Hilfen aus dem Haupt-Router, nur in Funktionen, nie beim Laden.
 

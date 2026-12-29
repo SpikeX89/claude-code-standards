@@ -1,3 +1,3 @@
 # Prüfberichte
 
-Berichte von Prüfungen (Sicherheit, Oberfläche, Balance) mit Befunden, Entscheidungen und Fundstellen.
+Berichte von Prüfungen (Sicherheit, Oberfläche, Leistung) mit Befunden, Entscheidungen und Fundstellen.
