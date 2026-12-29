@@ -44,7 +44,7 @@ Regeln für Hooks: nur Node-Bordmittel, lauffähig in der ältesten genutzten No
 
 ## Agents (Dateien in `.claude/agents/`)
 
-Fertig in der Vorlage: `security-reviewer` und `architektur-pruefer`. Weitere sind Vorschläge in `agenten-vorschlaege/`. Kopfzeilen: `name`, `description` (wann einsetzen), `tools` (so wenig wie möglich), `model`. Nur lesende Agents
+Fertig in der Vorlage: `security-reviewer` und `architektur-pruefer`. Elf weitere liegen zum Kopieren in `agenten/`. Kopfzeilen: `name`, `description` (wann einsetzen), `tools` (so wenig wie möglich), `model`. Nur lesende Agents
 bekommen keine Edit-/Write-Werkzeuge. Tabelle und Regeln: siehe 06.
 
 ## Skills (`.claude/skills/<name>/SKILL.md`)
@@ -70,6 +70,6 @@ und `.githooks/pre-push` (`git config core.hooksPath .githooks`). Fehler auf `ma
 
 ## Cloud-Sitzungen
 
-- Der Container ist flüchtig: Arbeit gehört in Commits auf den vorgegebenen Arbeitsbranch (und nach Regel auf `main`).
-- Kein `gh`; GitHub-Werkzeuge der Sitzung nutzen. Keine Pull-Requests ohne Auftrag.
+- Der Container ist flüchtig: Arbeit gehört in Commits auf den vorgegebenen Arbeitsbranch (in Solo-Projekten auch auf `main`).
+- Kein `gh`; GitHub-Werkzeuge der Sitzung nutzen. Pull-Requests nach den Git-Regeln (siehe 02).
 - Netzwerk nur über die Regeln der Umgebung. Bei gesperrtem Host nicht umgehen, sondern melden.

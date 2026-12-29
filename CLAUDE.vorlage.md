@@ -58,11 +58,12 @@ npx vitest run
 ## Git-Workflow und Versionen
 
 - Committen und pushen ohne Rückfrage, sobald die Arbeit fertig und `verify` grün ist. Commit-Nachrichten kurz und beschreibend.
-- Jede Arbeit auf den Arbeitsbranch und nach grüner Prüfung auf `main`. **`main` nie überschreiben oder löschen** (kein Force-Push). Fehler mit neuem Commit beheben.
-- Versionen: `<Stelle>.<Stelle>.<Stelle>.<Push>`. **Die Nummer ändert nur <Name>** („neue Version“, Skill `neue-version`). Andere Änderungen ohne Nummer;
+- Art: <Solo-Projekt: fertige Arbeit nach grüner Prüfung direkt auf `main` | Team-Projekt: nur Arbeitsbranch und Pull Request>.
+- **`main` nie überschreiben oder löschen** (kein Force-Push). Fehler mit neuem Commit beheben.
+- Versionen: drei Stellen, zum Beispiel `0.1.0`. **Die Nummer ändert nur <Name>** („neue Version“, Skill `neue-version`). Andere Änderungen ohne Nummer;
   ihre Punkte stehen im `CHANGELOG.md` unter „Unveröffentlicht“. Im Hauptordner liegt eine leere Datei, die wie die Version heißt; sie wird bei jeder Version umbenannt
   (Standard, Test prüft sie). Sicherheitsfehler sofort pushen und melden.
-- Keine Pull-Requests ohne Auftrag.
+- Solo-Projekt: keine Pull-Requests ohne Auftrag.
 
 ## Eigentum am Code und Entscheidungen
 

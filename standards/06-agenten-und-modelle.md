@@ -10,6 +10,9 @@ Ziel: Tokens sparen, Qualität halten.
 
 ## Regeltabelle
 
+`security-reviewer` und `architektur-pruefer` hat jedes Projekt. Die anderen Agents sind optional und liegen fertig in `agenten/`. Fehlt ein Agent, übernimmt das
+Hauptgespräch die Aufgabe.
+
 | Aufgabenart | Agent | Modell |
 |---|---|---|
 | Suchen, Dateien und Pläne lesen, Fundstellen sammeln, Zählungen, Testausgaben kürzen | `leser` (sonst `Explore`) | Haiku |
@@ -20,6 +23,9 @@ Ziel: Tokens sparen, Qualität halten.
 | Inhaltstexte nach freigegebener Vorgabe | `inhalt-schreiber` | Opus |
 | Tests schreiben | `test-writer` (schreibt nur unter `tests/`) | Sonnet; bei Zahlungen und Datenbank mit Opus |
 | Sicherheitsmodell prüfen (Zugriff, Zahlungen, Anmeldung, Uploads, Verwaltung, Deploy, Secrets) | `security-reviewer` (nur lesend) | Opus, immer, vor dem Commit |
+| Ursache roter Tests suchen | `fehlersucher` (nur lesend) | Sonnet |
+| Handy-Ansicht prüfen | `pruefer-mobil` (nur lesend) | Sonnet |
+| Angriffsversuch auf die lokale Testinstanz, nur auf Auftrag | `pentester` (nur lesend) | Opus |
 | Migrationen, Architektur, Umbauten, neue Systeme | `architektur-pruefer` (nur lesend) | Opus, vor dem Bau und vor dem Commit |
 | Entscheidungen, Fachregeln, Rückfragen | Hauptgespräch | wie eingestellt |
 

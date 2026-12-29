@@ -36,7 +36,8 @@ Webseiten und Datenbanken stehen in den Profilen (`profile/`).
 
 ## Container und Betrieb
 
-- Container starten als root, lesen Passwortdateien und geben dann die Rechte ab; klappt das nicht, bricht der Start ab.
+- Container starten ohne root (`USER` im Dockerfile). Passwortdateien sind für diesen Nutzer lesbar.
+- Ausnahme: Sind Passwortdateien nur für root lesbar, startet der Prozess als root, liest sie und gibt die Rechte ab. Klappt das nicht, bricht der Start ab.
 - Gehärtet laufen lassen (keine neuen Rechte, schreibgeschützt wo möglich). Härtung nicht still abschwächen.
 
 ## Prüfen

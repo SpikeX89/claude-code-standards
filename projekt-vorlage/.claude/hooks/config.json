@@ -11,7 +11,10 @@
     "deployScripts": ["(^|/)deploy/[^/]+\\.sh$"],
     "askCommands": [],
     "agentWriteScopes": {
-      "test-writer": { "dirs": ["tests"], "hint": "Fehler im Code meldet er, statt sie zu beheben." }
+      "test-writer": { "dirs": ["tests"], "hint": "Fehler im Code meldet er, statt sie zu beheben." },
+      "uebersetzer": { "dirs": ["src/i18n"], "tmp": true, "hint": "Fehler im Quelltext meldet er." },
+      "doku-pfleger": { "dirs": ["docs"], "files": ["CHANGELOG.md"], "exts": [".md"], "denyFiles": ["docs/versionshistorie.md"], "tmp": true, "hint": "Code, Tests und Versionsdateien ändert er nicht." },
+      "inhalt-schreiber": { "dirs": ["src/data", "docs/inhalte"], "tmp": true, "hint": "Logik, Tests und Einrichtung ändert er nicht." }
     }
   },
   "lint": { "files": "^(src|tests)/.+\\.(ts|tsx|js|mjs)$" },

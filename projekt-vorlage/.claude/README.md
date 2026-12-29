@@ -11,7 +11,7 @@ Einrichtung für Claude Code. Die Hooks brauchen Node ab Version 22, auch in Pro
 | `hooks/lint-after-edit.mjs` | Prüft geänderte Dateien mit ESLint und Shell-Skripte mit `bash -n`. |
 | `hooks/stop-check.mjs` | Meldet am Ende eines Zugs Quelltext ohne Test, höchstens einmal. |
 | `hooks/session-start.sh` | Nur in der Cloud: Push-Schutz, feste Node-Version, Abhängigkeiten. |
-| `agents/` | `security-reviewer` und `architektur-pruefer`. Weitere Vorschläge: `claude-code-standards`, Ordner `agenten-vorschlaege/`. |
+| `agents/` | `security-reviewer` und `architektur-pruefer`. Elf weitere zum Kopieren: `claude-code-standards`, Ordner `agenten/`. |
 | `skills/` | `verify`, `neue-version`, `abhaengigkeit-aktualisieren`, `handoff` |
 | `rules/` | Regeln für einen Bereich. Jede Datei braucht `paths:` im Kopf, sonst lädt Claude sie in jeder Sitzung. |
 | `tests/` | Prüft diese Einrichtung: `node --test .claude/tests/einrichtung.test.mjs` |

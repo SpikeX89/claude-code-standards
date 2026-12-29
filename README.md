@@ -9,13 +9,14 @@ Du musst nichts über das Projekt wissen, aus dem sie stammen. Diese Datei erkl�
 Ohne klare Regeln arbeitet er bei jedem Projekt anders. Er fragt zu viel oder zu wenig, schreibt langen Text, vergisst Tests oder berührt Dinge,
 die er nicht berühren soll.
 
-Dieses Repository löst das mit vier Bausteinen:
+Dieses Repository löst das mit fünf Bausteinen:
 
 | Baustein | Was es ist | Wo |
 |---|---|---|
 | **Standards** | Neun Regeldateien. Sie sagen, wie Claude schreibt, prüft, sichert, dokumentiert und wie ein Projekt aufgebaut ist. | `standards/` |
 | **CLAUDE.md-Vorlage** | Die Datei, die Claude bei jedem Start liest. Sie fasst die Regeln für dein Projekt kurz zusammen. | `CLAUDE.vorlage.md` |
 | **Projekt-Vorlage** | Ein fertiges Skelett mit allen Ordnern, Doku-Stubs, der Claude-Einrichtung (`.claude/`) und einem Schutz für `main`. | `projekt-vorlage/` |
+| **Agents** | Elf fertige, optionale Agents zum Kopieren, zum Beispiel `test-writer`. | `agenten/` |
 | **Profile** | Regeln und Dateien für eine Eigenschaft des Projekts, zum Beispiel `web-ui`, `postgres`, `zahlungen`. | `profile/` |
 
 Die Standards gelten für jede Sprache. Regeln für einen Stack oder eine Funktion stehen in den Profilen (`profile/README.md`).
@@ -43,12 +44,14 @@ Programmieren musst du nicht können. Du beschreibst, was du willst. Claude schr
    cp ../claude-code-standards/CLAUDE.vorlage.md CLAUDE.md
    # je zutreffendem Profil eine Zeile (Auswahl: profile/README.md), zum Beispiel:
    cp -r ../claude-code-standards/profile/typescript-node/. .
+   # nach Bedarf weitere Agents (Auswahl: agenten/README.md), zum Beispiel:
+   cp ../claude-code-standards/agenten/test-writer.md .claude/agents/
    ```
 3. **Push-Schutz einschalten.** Er verhindert, dass `main` überschrieben oder gelöscht wird:
    ```bash
    git config core.hooksPath .githooks
    ```
-4. **`CLAUDE.md` anpassen.** Öffne die Datei und ersetze jeden Platzhalter in `<…>`: Projektname, dein Name, Sprache, Versionsschema, Teststand.
+4. **`CLAUDE.md` anpassen.** Öffne die Datei und ersetze jeden Platzhalter in `<…>`: Projektname, dein Name, Sprache, Solo- oder Team-Projekt, Teststand.
    Streiche, was nicht passt. Sie ist die wichtigste Datei: Claude liest sie bei jedem Start.
 5. **`README.md` und `CHANGELOG.md` des Projekts** ausfüllen. Am Anfang genügt je ein Satz.
 6. **Claude-Einrichtung anpassen und prüfen.** Die Einrichtung in `.claude/` ist fertig. Passe nur `.claude/hooks/config.json` an, zum Beispiel deine

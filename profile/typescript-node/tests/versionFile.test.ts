@@ -7,8 +7,12 @@ const read = (name: string) => readFileSync(new URL(name, root), "utf8");
 const { version } = JSON.parse(read("package.json")) as { version: string };
 
 describe("Version", () => {
+  it("hat drei Stellen, damit npm sie versteht", () => {
+    expect(version).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+
   it("steht als genau eine leere Datei im Hauptordner", () => {
-    expect(readdirSync(root).filter((name) => /^\d+\.\d+\.\d+(\.\d+)?$/.test(name))).toEqual([version]);
+    expect(readdirSync(root).filter((name) => /^\d+(\.\d+){2,}$/.test(name))).toEqual([version]);
     expect(statSync(new URL(version, root)).size).toBe(0);
   });
 
@@ -18,7 +22,7 @@ describe("Version", () => {
   });
 
   it("ist der oberste Eintrag im CHANGELOG, sobald es einen Versionseintrag gibt; keine Version steht doppelt", () => {
-    const entries = [...read("CHANGELOG.md").matchAll(/^## (\d+\.\d+\.\d+(?:\.\d+)?) – \d{2}\.\d{2}\.\d{4}$/gm)].map((m) => m[1]);
+    const entries = [...read("CHANGELOG.md").matchAll(/^## (\d+\.\d+\.\d+) – \d{2}\.\d{2}\.\d{4}$/gm)].map((m) => m[1]);
     if (entries.length) expect(entries[0]).toBe(version);
     expect(new Set(entries).size).toBe(entries.length);
   });
