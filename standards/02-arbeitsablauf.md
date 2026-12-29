@@ -27,9 +27,12 @@
 - Vier Stellen: `0.<Stand>.<Auftraggeber>.<Push>`. **Die Nummer ändert nur der Auftraggeber** („neue Version“).
 - Alle anderen Änderungen werden sofort gepusht, ohne Nummer, ohne Versionsdatei, ohne Änderung an `package.json`.
   Ihre Punkte in Nutzersprache stehen im Änderungsprotokoll unter `## Unveröffentlicht`.
+- **Standard in jedem Projekt: die Versionsdatei.** Im Hauptordner liegt genau eine leere Datei, die wie die Version heißt (zum Beispiel `0.1.24`).
+  Sie zeigt die Version in der Dateiliste, ohne eine Datei zu öffnen. Ein Test prüft: genau eine Datei, Name gleich `version` in `package.json`, Datei leer.
+  Das Release-Skript benennt sie um. Ein Projekt ohne diese Datei gilt als unvollständig.
 - Ein Versionssprung (Skill `neue-version`):
   1. `package.json` und Lockfile anpassen (bei vierstelliger Version von Hand).
-  2. Die leere Versionsdatei im Hauptordner mit `git mv` umbenennen.
+  2. Die leere Versionsdatei im Hauptordner mit `git mv` umbenennen (Release-Skript oder von Hand). Fehlt sie, neu anlegen.
   3. `CHANGELOG.md`: `## Unveröffentlicht` wird `## <Version> – <Datum>`; kurze Punkte in Nutzersprache, Admin-Punkte mit „(Admin)“.
   4. Technischen Eintrag unten in `docs/versionshistorie.md` anhängen.
   5. Prüfen, committen, auf Arbeitsbranch und `main` pushen, Betriebsdoku im zweiten Repository neu erzeugen.

@@ -20,7 +20,7 @@ cd <neues-projekt> && git init && git config core.hooksPath .githooks
   CLAUDE.md                 Regeln des Projekts (aus CLAUDE.vorlage.md)
   README.md                 Einstieg: Zweck, Schnellstart
   CHANGELOG.md              Nutzersprache je Version; "Unveröffentlicht" oben
-  <Versionsdatei>           leere Datei, heißt wie die Version (Regel in 02)
+  <Versionsdatei>           Pflicht: leere Datei, heißt wie die Version, zum Beispiel 0.1.24 (Regel in 02)
   package.json, package-lock.json, tsconfig*.json, eslint.config.js, vitest.config.ts
   Dockerfile, .dockerignore
   .editorconfig, .gitignore, .nvmrc

@@ -59,7 +59,8 @@ CSRF, Body-Limit, Escape jeder Eingabe, CSP mit Nonce ohne Inline-Handler; Anmel
 - Committen und pushen ohne Rückfrage, sobald die Arbeit fertig und `verify` grün ist. Commit-Nachrichten kurz und beschreibend.
 - Jede Arbeit auf den Arbeitsbranch und nach grüner Prüfung auf `main`. **`main` nie überschreiben oder löschen** (kein Force-Push). Fehler mit neuem Commit beheben.
 - Versionen: `<Stelle>.<Stelle>.<Stelle>.<Push>`. **Die Nummer ändert nur <Name>** („neue Version“, Skill `neue-version`). Andere Änderungen ohne Nummer;
-  ihre Punkte stehen im `CHANGELOG.md` unter „Unveröffentlicht“. Sicherheitsfehler sofort pushen und melden.
+  ihre Punkte stehen im `CHANGELOG.md` unter „Unveröffentlicht“. Im Hauptordner liegt eine leere Datei, die wie die Version heißt; sie wird bei jeder Version umbenannt
+  (Standard, Test prüft sie). Sicherheitsfehler sofort pushen und melden.
 - Keine Pull-Requests ohne Auftrag.
 
 ## Eigentum am Code und Entscheidungen
